@@ -10,10 +10,14 @@ import { ScaleContext } from "../../context/ScaleContext";
 // 에서도 전체가 불필요하게 줄어들면서 가장자리 여백이 커 보이는 부작용이
 // 있었다. 세로로 넘치는 페이지는 그냥 자연스럽게 세로 스크롤되게 둔다.)
 const DESIGN_WIDTH = 1920;
+// 창이 1px 좁아질 때 실제로는 그 0.8배만큼만 축소되게 하는 감쇠 비율(1:0.8).
+// 1.0이면 원래대로 창 너비와 정확히 1:1로 줄어든다.
+const SHRINK_RATIO = 0.8;
 
 function getWidthScale() {
   if (typeof window === "undefined") return 1;
-  return Math.min(1, window.innerWidth / DESIGN_WIDTH);
+  const linear = Math.min(1, window.innerWidth / DESIGN_WIDTH);
+  return 1 - (1 - linear) * SHRINK_RATIO;
 }
 
 export default function ViewportScaler({ children }) {
