@@ -260,7 +260,7 @@ export { TranslateSection, Footer };
 
 export default function PreLogin() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-[1080px] bg-white">
       <Header />
       <div className="max-w-[1920px] mx-auto pt-[30px] pb-[80px] px-[130px] flex flex-col gap-[41px]">
         <div className="flex gap-[55px] items-start">

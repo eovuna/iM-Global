@@ -2,21 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { ScaleContext } from "../../context/ScaleContext";
 
 const DESIGN_WIDTH = 1920;
-const DAMPING_RATIO = 0.7;
-
-function getScale() {
-  if (typeof window === "undefined") return 1;
-  const linear = window.innerWidth / DESIGN_WIDTH;
-  return 1 + (linear - 1) * DAMPING_RATIO;
-}
+const GROWTH_DAMPING = 0.8;
+const MAX_SCALE = 1.2;
 
 export default function ViewportScaler({ children }) {
   const innerRef = useRef(null);
-  const [scale, setScale] = useState(getScale);
+  const [windowSize, setWindowSize] = useState(() =>
+    typeof window === "undefined"
+      ? { width: DESIGN_WIDTH, height: 0 }
+      : { width: window.innerWidth, height: window.innerHeight }
+  );
   const [naturalHeight, setNaturalHeight] = useState(0);
 
   useEffect(() => {
-    const onResize = () => setScale(getScale());
+    const onResize = () => setWindowSize({ width: window.innerWidth, height: window.innerHeight });
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -29,6 +28,11 @@ export default function ViewportScaler({ children }) {
     return () => observer.disconnect();
   }, []);
 
+  const widthScale = windowSize.width / DESIGN_WIDTH;
+  const heightScale = naturalHeight > 0 ? windowSize.height / naturalHeight : widthScale;
+  const fitScale = Math.min(widthScale, heightScale);
+  const scale = fitScale <= 1 ? fitScale : Math.min(MAX_SCALE, 1 + (fitScale - 1) * GROWTH_DAMPING);
+
   const isScaled = scale !== 1;
 
   return (
@@ -40,6 +44,7 @@ export default function ViewportScaler({ children }) {
                 height: naturalHeight ? naturalHeight * scale : undefined,
                 display: "flex",
                 justifyContent: "center",
+                alignItems: "flex-start",
               }
             : undefined
         }
