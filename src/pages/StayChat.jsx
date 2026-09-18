@@ -57,6 +57,15 @@ function DocumentCard({ doc }) {
         <p className="text-[16px] text-gray6 break-words">예시: {doc.examples.join(", ")}</p>
       )}
       {doc.how_to_obtain && <p className="text-[17px] text-gray7 break-words">{doc.how_to_obtain}</p>}
+      {doc.obtain_by_example && (
+        <div className="flex flex-col gap-[4px]">
+          {Object.entries(doc.obtain_by_example).map(([example, howTo]) => (
+            <p key={example} className="text-[15px] text-gray7 break-words">
+              <span className="font-medium text-black">{example}</span> — {howTo}
+            </p>
+          ))}
+        </div>
+      )}
       {doc.note && <p className="text-[16px] text-gray6 break-words">{doc.note}</p>}
       {doc.conditional && <p className="text-[16px] text-[#b91f1f] break-words">{doc.conditional}</p>}
       {doc.validity && <p className="text-[15px] text-gray5 break-words">유효기간: {doc.validity}</p>}
