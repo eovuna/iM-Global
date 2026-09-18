@@ -37,7 +37,10 @@ export default function FX() {
   const toAmount =
     fromCcy === toCcy
       ? amount
-      : Math.round((amount * (fromCcy === "KRW" ? 1 : rateFor(fromCcy))) / (toCcy === "KRW" ? 1 : rateFor(toCcy)));
+      : (amount * (fromCcy === "KRW" ? 1 : rateFor(fromCcy))) / (toCcy === "KRW" ? 1 : rateFor(toCcy));
+  const roundedToAmount = Math.round(toAmount * 10) / 10;
+  const toAmountText =
+    roundedToAmount === 0 && toAmount > 0 ? Number(toAmount.toPrecision(2)).toString() : roundedToAmount.toLocaleString();
 
   const displayRates = [
     ...ALLOWED_CURRENCY_ORDER.map((code) => rates.find((r) => r.currencyCode === code)).filter(Boolean),
@@ -92,7 +95,7 @@ export default function FX() {
               <img src={arrowRight} alt="→" className="size-[16px] shrink-0" />
               <div className="relative border border-gray3 rounded-[8px] h-[57px] flex-1 min-w-0 box-border p-[10px] flex items-center gap-[10px] text-right text-[22px] text-black">
                 <span className="h-[27px] flex-1 min-w-0 flex items-center justify-end text-[20px] text-black text-right">
-                  {toAmount.toLocaleString()}
+                  {toAmountText}
                 </span>
                 <button
                   type="button"
