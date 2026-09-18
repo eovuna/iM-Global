@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { AuthProvider } from "./auth/AuthProvider";
+import { useAuth } from "./hooks/useAuth";
 import PreLogin from "./pages/Home/PreLogin";
 import PostLogin from "./pages/Home/PostLogin";
 import Login from "./pages/Login";

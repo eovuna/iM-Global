@@ -1,6 +1,5 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-
-const AuthContext = createContext(null);
+import { useEffect, useRef, useState } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 const AUTO_LOGOUT_MS = 3 * 60 * 1000;
 const ACTIVITY_EVENTS = ["mousedown", "mousemove", "keydown", "touchstart", "scroll"];
@@ -33,8 +32,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }

@@ -3,24 +3,18 @@ import { demoUserPin } from "../data/mockData";
 
 export function usePinVerification(onSuccess) {
   const [value, setValue] = useState("");
-  const [status, setStatus] = useState("idle");
+  const status = value.length < 6 ? "idle" : value === demoUserPin ? "success" : "error";
 
   useEffect(() => {
-    if (value.length < 6) return;
-
-    if (value === demoUserPin) {
-      setStatus("success");
+    if (status === "success") {
       const t = setTimeout(() => onSuccess?.(), 600);
       return () => clearTimeout(t);
-    } else {
-      setStatus("error");
-      const t = setTimeout(() => {
-        setValue("");
-        setStatus("idle");
-      }, 900);
+    }
+    if (status === "error") {
+      const t = setTimeout(() => setValue(""), 900);
       return () => clearTimeout(t);
     }
-  }, [value]);
+  }, [status, onSuccess]);
 
   const setDigits = (raw) => {
     if (status === "error") return;

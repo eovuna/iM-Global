@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/layout/Header";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { demoLoginId, demoLoginPassword } from "../data/mockData";
 import dancingDandi from "../assets/character/dancing_dandi.mp4";
 
