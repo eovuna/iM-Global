@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
-const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:4000";
-
+// 항상 같은 오리진의 /api/exchange-rate를 호출한다.
+// - 배포(Vercel): api/exchange-rate.js 서버리스 함수가 같은 도메인에서 처리
+// - 로컬 개발: vite.config.js의 dev 서버 프록시가 http://localhost:4000(npm run server)으로 전달
 /**
  * 백엔드 /api/exchange-rate(수출입은행 환율 API)를 불러와
  * { currencyCode, currencyName, dealBaseRate, diff, dir } 형태의 배열로 내려준다.
@@ -17,7 +18,7 @@ export function useExchangeRates() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${API_BASE}/api/exchange-rate`);
+      const res = await fetch("/api/exchange-rate");
       const json = await res.json();
       if (!json.success) throw new Error(json.message || "환율 정보를 가져오지 못했습니다.");
       setRates(json.data.filter((r) => r.available));
