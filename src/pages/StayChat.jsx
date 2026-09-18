@@ -36,7 +36,7 @@ function filterDocuments(docs, path, reemployment) {
 
 function DocumentCard({ doc }) {
   return (
-    <div className="border border-gray3 rounded-[10px] px-[20px] py-[14px] flex flex-col gap-[6px] min-w-0">
+    <div className="border border-gray3 rounded-[10px] py-[14px] px-[20px] flex flex-col gap-[6px] min-w-0">
       <p className="text-[20px] font-medium text-black break-words">
         {doc.name}
         {doc.downloadable_asset_ref && (
@@ -72,19 +72,19 @@ function Accordion({ title, defaultOpen = false, children }) {
     <div className="border border-gray3 rounded-[14px] overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-[16px] px-[40px] py-[18px] text-[22px] font-medium text-black"
+        className="w-full flex items-center justify-between gap-[16px] py-[18px] px-[40px] text-[22px] font-medium text-black"
       >
         <span className="min-w-0 break-words text-left">{title}</span>
         <img src={open ? dropdownUp : dropdownDown} alt="" className="size-[20px] shrink-0" />
       </button>
-      {open && <div className="px-[40px] pb-[22px] flex flex-col gap-[12px] text-[18px] text-black min-w-0">{children}</div>}
+      {open && <div className="pb-[22px] px-[40px] flex flex-col gap-[12px] text-[18px] text-black min-w-0">{children}</div>}
     </div>
   );
 }
 
 function BotBubble({ children }) {
   return (
-    <div className="max-w-[720px] bg-gray1 rounded-[16px] rounded-tl-[4px] px-[22px] py-[16px] text-[19px] text-black whitespace-pre-wrap break-words leading-relaxed">
+    <div className="max-w-[720px] bg-gray1 rounded-[16px] rounded-tl-[4px] py-[16px] px-[22px] text-[19px] text-black whitespace-pre-wrap break-words leading-relaxed">
       {children}
     </div>
   );
@@ -92,7 +92,7 @@ function BotBubble({ children }) {
 
 function UserBubble({ children }) {
   return (
-    <div className="self-end max-w-[720px] bg-green3 text-white rounded-[16px] rounded-tr-[4px] px-[22px] py-[16px] text-[19px] break-words">
+    <div className="self-end max-w-[720px] bg-green3 text-white rounded-[16px] rounded-tr-[4px] py-[16px] px-[22px] text-[19px] break-words">
       {children}
     </div>
   );
@@ -109,7 +109,7 @@ function VisaPicker({ onPick }) {
             <button
               key={s.code}
               onClick={() => onPick("D-2", s.code)}
-              className="border border-gray3 rounded-[10px] px-[18px] py-[12px] text-[18px] text-black hover:border-green3 hover:text-green3"
+              className="border border-gray3 rounded-[10px] py-[12px] px-[18px] text-[18px] text-black hover:border-green3 hover:text-green3"
             >
               {s.code} · {s.label}
             </button>
@@ -120,7 +120,7 @@ function VisaPicker({ onPick }) {
         <p className="text-[20px] text-gray6 text-left">E-9 (비전문취업)</p>
         <button
           onClick={() => onPick("E-9", null)}
-          className="border border-gray3 rounded-[10px] px-[18px] py-[12px] text-[18px] text-black hover:border-green3 hover:text-green3 w-fit"
+          className="border border-gray3 rounded-[10px] py-[12px] px-[18px] text-[18px] text-black hover:border-green3 hover:text-green3 w-fit"
         >
           E-9 비자
         </button>
@@ -242,7 +242,7 @@ export default function StayChat() {
   return (
     <PageLayout title="체류 챗봇">
       <div className="flex h-[689px] items-center justify-center w-[1620px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[1620px] box-border px-[50px] py-[40px] flex flex-col gap-[20px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[1620px] box-border py-[40px] px-[50px] flex flex-col gap-[20px]">
           <div className="flex items-center justify-between gap-[16px] shrink-0">
             <p className="min-w-0 break-words text-[22px] text-black">
               {visaKey ? `${subtype || visaKey} 비자 연장 안내 챗봇` : "체류기간 연장 안내 챗봇"}
@@ -291,7 +291,7 @@ export default function StayChat() {
                         <button
                           key={c.label}
                           onClick={() => handleChoice(c)}
-                          className="border border-gray3 rounded-[10px] px-[20px] py-[12px] text-[18px] text-black hover:border-green3 hover:text-green3"
+                          className="border border-gray3 rounded-[10px] py-[12px] px-[20px] text-[18px] text-black hover:border-green3 hover:text-green3"
                         >
                           {c.label}
                         </button>
@@ -309,7 +309,7 @@ export default function StayChat() {
                     currentNode.type === "fallback") && (
                     <button
                       onClick={handleContinue}
-                      className="self-end bg-green3 text-white rounded-[10px] px-[24px] py-[12px] text-[18px]"
+                      className="self-end bg-green3 text-white rounded-[10px] py-[12px] px-[24px] text-[18px]"
                     >
                       다음
                     </button>
@@ -355,7 +355,7 @@ function DropdownInput({ node, answers, onSelect }) {
                 key={o}
                 type="button"
                 onClick={() => handlePick(o)}
-                className="w-full text-left px-[16px] py-[10px] text-[18px] text-black break-words hover:bg-gray1 hover:text-green3"
+                className="w-full text-left py-[10px] px-[16px] text-[18px] text-black break-words hover:bg-gray1 hover:text-green3"
               >
                 {o}
               </button>
@@ -366,7 +366,7 @@ function DropdownInput({ node, answers, onSelect }) {
       <button
         disabled={!value}
         onClick={() => value && onSelect(node.next, key, value)}
-        className={`shrink-0 rounded-[10px] px-[20px] py-[12px] text-[18px] text-white ${value ? "bg-green3" : "bg-gray3"}`}
+        className={`shrink-0 rounded-[10px] py-[12px] px-[20px] text-[18px] text-white ${value ? "bg-green3" : "bg-gray3"}`}
       >
         확인
       </button>

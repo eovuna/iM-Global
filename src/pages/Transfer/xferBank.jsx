@@ -56,10 +56,10 @@ export default function XferBank() {
   return (
     <PageLayout title="이체">
       <div className="flex h-[689px] items-center gap-[70px] w-[1620px] pl-[40px]">
-        <div ref={cardRef} className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[880px] shrink-0 box-border px-[70px] py-[80px] flex flex-col gap-[90px]">
+        <div ref={cardRef} className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[880px] shrink-0 box-border py-[80px] px-[70px] flex flex-col gap-[90px]">
           <div className="flex flex-col gap-[20px] w-full">
             <p className="text-[26px] text-black">출금계좌</p>
-            <div className="border border-gray3 rounded-[8px] h-[75px] px-[40px] py-[25px] gap-[20px] flex items-center justify-between text-[22px] text-black">
+            <div className="border border-gray3 rounded-[8px] h-[75px] py-[25px] px-[40px] gap-[20px] flex items-center justify-between text-[22px] text-black">
               <span>{fromAccount.name}</span>
               <span className="font-normal">{fromAccount.balance}</span>
             </div>
@@ -106,7 +106,7 @@ export default function XferBank() {
                   bank={recipient.bank}
                   value={recipient.accountNo}
                   onChange={handleAccountNo}
-                  className="border border-gray3 rounded-[8px] h-[75px] flex-1 px-[40px] py-[25px] text-[22px] text-black placeholder:text-[#999b9f] disabled:bg-gray1 disabled:text-gray5"
+                  className="border border-gray3 rounded-[8px] h-[75px] flex-1 py-[25px] px-[40px] text-[22px] text-black placeholder:text-[#999b9f] disabled:bg-gray1 disabled:text-gray5"
                 />
               </div>
               <p className="text-[18px] text-[#999b9f] pl-[5px]">계좌번호 입력 시 예금주명이 표시돼요</p>

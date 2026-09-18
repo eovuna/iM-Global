@@ -70,7 +70,7 @@ function MyAccountCard() {
   const [amountVisible, setAmountVisible] = useState(true);
 
   return (
-    <div className="w-[422px] bg-white border-[0.8px] border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] box-border pt-[30px] px-[30px] pb-[35px] flex flex-col items-center gap-[20px] text-[20px] text-black">
+    <div className="w-[422px] bg-white border-[0.8px] border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] box-border pt-[30px] pb-[35px] px-[30px] flex flex-col items-center gap-[20px] text-[20px] text-black">
       <div className="flex items-start justify-center gap-[8px]">
         <div className="w-[210px] flex flex-col items-start justify-center gap-[10px]">
           <span className="w-[68px] h-[32px] font-medium flex items-center justify-center shrink-0">내 계좌</span>
@@ -119,7 +119,7 @@ export default function PostLogin() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
-      <div className="max-w-[1920px] mx-auto px-[130px] pt-[30px] pb-[80px] flex gap-[55px] items-stretch">
+      <div className="max-w-[1920px] mx-auto pt-[30px] pb-[80px] px-[130px] flex gap-[55px] items-stretch">
         <div className="flex flex-col">
           <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] p-[55px] flex items-start justify-between w-[1168px]">
             <TranslateSection />

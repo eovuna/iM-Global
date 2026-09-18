@@ -22,7 +22,7 @@ export default function RemitCheck() {
   return (
     <PageLayout title="해외송금">
       <div className="flex h-[689px] items-center gap-[70px] w-[1620px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[1000px] shrink-0 box-border px-[70px] py-[80px] flex flex-col gap-[50px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[1000px] shrink-0 box-border py-[80px] px-[70px] flex flex-col gap-[50px]">
           <p className="text-[26px] text-black">송금 내용을 확인해주세요</p>
           <div className="flex flex-col w-full">
             {[
@@ -35,7 +35,7 @@ export default function RemitCheck() {
             ].map(([k, v]) => (
               <div
                 key={k}
-                className="border-b border-gray3 box-border flex items-center justify-between gap-[20px] px-[50px] py-[16px] text-[24px] text-black"
+                className="border-b border-gray3 box-border flex items-center justify-between gap-[20px] py-[16px] px-[50px] text-[24px] text-black"
               >
                 <span>{k}</span>
                 <span className={k === "받는 금액" ? "font-medium" : ""}>{v}</span>

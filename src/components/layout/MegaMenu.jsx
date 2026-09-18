@@ -41,22 +41,22 @@ const menus = {
 
 // 페이지 이동되는(클릭 가능한) 검정 텍스트: hover 시 왼쪽→오른쪽으로 밑줄이 슬라이드
 const UNDERLINE =
-  "relative after:content-[''] after:absolute after:left-0 after:-bottom-[4px] after:h-[2px] after:w-0 after:bg-black after:transition-[width] after:duration-300 hover:after:w-full";
+  "relative after:content-[''] after:absolute after:-bottom-[4px] after:left-0 after:h-[2px] after:w-0 after:bg-black after:transition-[width] after:duration-300 hover:after:w-full";
 
 export default function MegaMenu({ openMenu, onClose }) {
   if (!openMenu) return null;
   const columns = menus[openMenu];
 
   return (
-    <div className="absolute left-0 top-full w-full border-t border-[#f1f1f1] z-20">
+    <div className="absolute top-full left-0 w-full border-t border-[#f1f1f1] z-20">
       <style>{`
         @keyframes lineIn {
           from { opacity: 0; transform: translateY(-8px); }
           to { opacity: 1; transform: translateY(0); }
         }
       `}</style>
-      <div className="absolute inset-x-0 top-0 w-full h-[720px] bg-gradient-to-b from-white to-white/0 pointer-events-none" />
-      <div key={openMenu} className="relative flex gap-[100px] pl-[420px] pr-[220px] pt-[24px] pb-[40px]">
+      <div className="absolute top-0 inset-x-0 w-full h-[720px] bg-gradient-to-b from-white to-white/0 pointer-events-none" />
+      <div key={openMenu} className="relative flex gap-[100px] pt-[24px] pb-[40px] pl-[420px] pr-[220px]">
         {columns.map((col) => (
           <div
             key={col.title}

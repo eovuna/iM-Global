@@ -54,10 +54,10 @@ export default function RemitBank() {
   return (
     <PageLayout title="해외송금">
       <div className="flex h-[689px] items-center gap-[70px] w-[1620px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[600px] box-border px-[70px] py-[80px] flex flex-col gap-[40px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[600px] box-border py-[80px] px-[70px] flex flex-col gap-[40px]">
           <div className="flex flex-col gap-[50px] w-[459px]">
             <p className="text-[26px] text-black">어느 나라로 보내시나요?</p>
-            <div className="border border-gray3 rounded-[8px] px-[30px] py-[15px] flex items-center gap-[20px]">
+            <div className="border border-gray3 rounded-[8px] py-[15px] px-[30px] flex items-center gap-[20px]">
               <img src={searchGray} alt="search" className="size-[24px]" />
               <input
                 value={search}
@@ -117,7 +117,7 @@ export default function RemitBank() {
         </div>
 
         <div className="flex flex-col h-[689px] items-end justify-between w-[950px]">
-          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[590px] w-[950px] box-border px-[70px] py-[80px] flex flex-col gap-[40px]">
+          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[590px] w-[950px] box-border py-[80px] px-[70px] flex flex-col gap-[40px]">
             <p className="text-[26px] text-black">누구에게 보내시나요?</p>
             <div className="flex flex-col gap-[18px] w-full">
               <div className="flex flex-col gap-[13px] w-full">
@@ -128,7 +128,7 @@ export default function RemitBank() {
                     setRecipient({ ...recipient, name: e.target.value.replace(/[^a-zA-Z\s]/g, "") })
                   }
                   placeholder="여권 영문명"
-                  className="border border-gray3 rounded-[8px] px-[30px] py-[20px] w-full text-[20px] font-normal text-black placeholder:text-gray7 outline-none"
+                  className="border border-gray3 rounded-[8px] py-[20px] px-[30px] w-full text-[20px] font-normal text-black placeholder:text-gray7 outline-none"
                 />
               </div>
               <div className="flex items-center gap-[40px] w-full">
@@ -139,7 +139,7 @@ export default function RemitBank() {
                       type="button"
                       disabled={!country}
                       onClick={() => setBankOpen(!bankOpen)}
-                      className="w-full border border-gray3 rounded-[8px] px-[30px] py-[20px] flex items-center justify-between text-[20px] font-normal text-gray7 disabled:cursor-not-allowed"
+                      className="w-full border border-gray3 rounded-[8px] py-[20px] px-[30px] flex items-center justify-between text-[20px] font-normal text-gray7 disabled:cursor-not-allowed"
                     >
                       <span>{recipient.bank || (country ? "은행 선택" : "국가를 먼저 선택하세요")}</span>
                       <img src={bankOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[24px]" />
@@ -170,7 +170,7 @@ export default function RemitBank() {
                     value={recipient.swift}
                     readOnly
                     placeholder="은행 선택 시 자동 입력"
-                    className="border border-gray3 rounded-[8px] px-[30px] py-[20px] w-full text-[20px] font-normal text-gray7 outline-none"
+                    className="border border-gray3 rounded-[8px] py-[20px] px-[30px] w-full text-[20px] font-normal text-gray7 outline-none"
                   />
                 </div>
               </div>
@@ -182,7 +182,7 @@ export default function RemitBank() {
                     setRecipient({ ...recipient, accountNo: e.target.value.replace(/\D/g, "") })
                   }
                   inputMode="numeric"
-                  className="border border-gray3 rounded-[8px] px-[30px] py-[20px] w-full text-[20px] font-normal text-gray7 outline-none"
+                  className="border border-gray3 rounded-[8px] py-[20px] px-[30px] w-full text-[20px] font-normal text-gray7 outline-none"
                 />
               </div>
             </div>

@@ -42,7 +42,7 @@ export default function RemitDone() {
     <PageLayout title="해외송금">
       <div className="flex h-[689px] items-center w-[1620px] pl-[40px]">
         <div className="flex flex-col h-[689px] justify-between w-[1620px] shrink-0">
-          <div className="w-full bg-white border-[0.8px] border-gray4 rounded-[23px] box-border flex items-center justify-between gap-[20px] pl-[250px] pr-[200px] py-[80px] text-center text-[26px] text-black">
+          <div className="w-full bg-white border-[0.8px] border-gray4 rounded-[23px] box-border flex items-center justify-between gap-[20px] py-[80px] pl-[250px] pr-[200px] text-center text-[26px] text-black">
             <div className="flex flex-col items-center w-[229px]">
               <div className="size-[100px] rounded-full bg-[#dff7f3] flex items-center justify-center text-[40px] text-[#00a08a] mb-[40px]">
                 ✓

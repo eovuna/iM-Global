@@ -46,7 +46,7 @@ export default function XferAmount() {
   return (
     <PageLayout title="이체">
       <div className="flex h-[689px] items-center gap-[70px] w-[1620px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[880px] shrink-0 box-border px-[70px] py-[80px] flex flex-col">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[880px] shrink-0 box-border py-[80px] px-[70px] flex flex-col">
           <div className="flex flex-col gap-[100px] w-[739px]">
             <div className="flex items-end justify-between gap-[20px] text-[26px] text-black">
               <div>
@@ -91,7 +91,7 @@ export default function XferAmount() {
         </div>
 
         <div className="flex flex-col h-[689px] shrink-0 items-end justify-between gap-[20px]">
-          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[550px] w-[670px] box-border px-[70px] py-[80px] flex flex-col justify-between text-black">
+          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[550px] w-[670px] box-border py-[80px] px-[70px] flex flex-col justify-between text-black">
             <p className="text-[26px]">이체 내용을 확인해주세요</p>
             <div className="flex flex-col gap-[5px] text-[24px] w-[530px]">
               {[
