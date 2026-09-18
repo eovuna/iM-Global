@@ -12,11 +12,9 @@ export default function RemitDone() {
     if (!state) navigate("/remit");
   }, [state, navigate]);
 
-  if (!state) return null;
-
-  const { country, recipient, amount, fee, completedAt } = state;
-  const rateToKrw = remitFallbackRates[country.code] || 1;
-  const received = Math.round(amount / rateToKrw);
+  const { country, recipient, amount, fee, completedAt } = state || {};
+  const rateToKrw = country ? remitFallbackRates[country.code] || 1 : 1;
+  const received = amount ? Math.round(amount / rateToKrw) : 0;
   const pad = (n) => String(n).padStart(2, "0");
   const completedDate = completedAt ? new Date(completedAt) : null;
   const timeStr = completedDate
@@ -29,14 +27,16 @@ export default function RemitDone() {
     : "";
 
   useEffect(() => {
-    if (!completedDate) return;
+    if (!completedAt || !recipient) return;
     const alreadyAdded = remitHistory.some(
       (h) => h.date === dateStr && h.name === recipient.name && h.amount === amount
     );
     if (!alreadyAdded) {
       remitHistory.unshift({ date: dateStr, name: recipient.name, bank: recipient.bank, amount, status: "처리중" });
     }
-  }, []);
+  }, [completedAt, dateStr, recipient, amount]);
+
+  if (!state) return null;
 
   return (
     <PageLayout title="해외송금">
