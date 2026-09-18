@@ -62,7 +62,17 @@ export default function ViewportScaler({ children }) {
         ref={innerRef}
         style={
           isScaled
-            ? { width: DESIGN_WIDTH, transform: `scale(${scale})`, transformOrigin: "top center" }
+            ? {
+                width: DESIGN_WIDTH,
+                // flex 컨테이너의 자식이라 기본 flex-shrink:1 때문에 브라우저가
+                // 이 1920px 박스 자체를 페이지 콘텐츠에 맞춰 제멋대로 찌그러뜨릴 수
+                // 있다(페이지마다 내부 콘텐츠 폭이 달라서 페이지마다 다르게 찌그러짐
+                // → 헤더가 페이지마다 다른 크기로 보이는 버그의 원인이었다).
+                // flexShrink:0으로 막아서 오직 transform: scale로만 축소되게 한다.
+                flexShrink: 0,
+                transform: `scale(${scale})`,
+                transformOrigin: "top center",
+              }
             : undefined
         }
       >
