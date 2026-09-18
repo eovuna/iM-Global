@@ -1,0 +1,76 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Header from "../components/layout/Header";
+import { useAuth } from "../auth/AuthContext";
+import { demoLoginId, demoLoginPassword } from "../data/mockData";
+import dancingDandi from "../assets/character/dancing_dandi.mp4";
+
+export default function Login() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const [id, setId] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleLogin = () => {
+    if (id === demoLoginId && password === demoLoginPassword) {
+      setError("");
+      login();
+      navigate("/");
+    } else {
+      setError("아이디 또는 비밀번호가 올바르지 않습니다.");
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Header />
+      <div className="h-[730px] pl-[250px] flex items-center gap-[231px]">
+        <div className="w-[319px] h-[319px] overflow-hidden shrink-0">
+          <video
+            src={dancingDandi}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover scale-110"
+          />
+        </div>
+        <div className="flex flex-col gap-[90px] w-[810px]">
+          <h2 className="text-[44px] text-black">로그인</h2>
+          <div className="flex flex-col gap-[70px]">
+            <div className="flex items-stretch gap-[50px]">
+              <div className="flex flex-col gap-[30px] w-[617px]">
+                <input
+                  placeholder="아이디"
+                  value={id}
+                  onChange={(e) => setId(e.target.value)}
+                  className="border border-[#d9d9d9] rounded-[10px] h-[72px] px-[40px] text-[22px] outline-none"
+                />
+                <input
+                  placeholder="비밀번호"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+                  className="border border-[#d9d9d9] rounded-[10px] h-[72px] px-[40px] text-[22px] outline-none"
+                />
+              </div>
+              <button
+                onClick={handleLogin}
+                className="bg-[#00a08a] text-white rounded-[10px] w-[143px] text-[24px]"
+              >
+                로그인
+              </button>
+            </div>
+            {error && <p className="text-[16px] text-[#b91f1f]">{error}</p>}
+            <div className="flex gap-[40px] text-[20px] font-normal text-black">
+              <span className="cursor-pointer">아이디 찾기 &gt;</span>
+              <span className="cursor-pointer">비밀번호 재설정 &gt;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

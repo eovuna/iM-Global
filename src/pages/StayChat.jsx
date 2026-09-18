@@ -1,0 +1,460 @@
+import { useEffect, useRef, useState } from "react";
+import PageLayout from "../components/layout/PageLayout";
+import chatData from "../data/stayChatData.json";
+import dropdownDown from "../assets/icon/dropdown_down.png";
+import dropdownUp from "../assets/icon/dropdown_up.png";
+
+const { shared, visas } = chatData;
+const { sido_list, region_dropdown_index, offices_by_name } = shared.office_lookup;
+
+// 데모용 등록 체류지 주소 (실제로는 로그인한 사용자의 등록 주소를 씀)
+const REGISTERED_ADDRESS = { sido: "서울특별시", sigungu: "강남구" };
+
+function interpolate(text, ctx) {
+  if (!text) return text;
+  return text.replace(/{{(\w+)}}/g, (_, key) => ctx[key] ?? "");
+}
+
+function getNode(flow, id) {
+  return flow.find((n) => n.id === id);
+}
+
+function matchOffice(sido, sigungu) {
+  const entry = region_dropdown_index[sido]?.find((r) => r.시군구 === sigungu);
+  if (!entry) return null;
+  return { name: entry.대표_관할청, ...offices_by_name[entry.대표_관할청] };
+}
+
+// E-9 문서 목록을 경로(path)와 재고용 여부에 맞춰 필터링
+function filterDocuments(docs, path, reemployment) {
+  return docs.filter((d) => {
+    if (!d.applies_to?.includes(path)) return false;
+    if (d.id === "employment_period_extension_confirmation" && !reemployment) return false;
+    return true;
+  });
+}
+
+function DocumentCard({ doc }) {
+  return (
+    <div className="border border-gray3 rounded-[10px] px-[20px] py-[14px] flex flex-col gap-[6px]">
+      <p className="text-[18px] font-medium text-black">
+        {doc.name}
+        {doc.downloadable_asset_ref && (
+          <span className="ml-[10px] inline-flex gap-[8px]">
+            {shared.application_form_asset.download_links.map((l) => (
+              <a
+                key={l.url}
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[14px] font-normal text-green3 underline"
+              >
+                {l.label} ↗
+              </a>
+            ))}
+          </span>
+        )}
+      </p>
+      {doc.examples && (
+        <p className="text-[14px] text-gray6">예시: {doc.examples.join(", ")}</p>
+      )}
+      {doc.how_to_obtain && <p className="text-[15px] text-gray7">{doc.how_to_obtain}</p>}
+      {doc.note && <p className="text-[14px] text-gray6">{doc.note}</p>}
+      {doc.conditional && <p className="text-[14px] text-[#b91f1f]">{doc.conditional}</p>}
+      {doc.validity && <p className="text-[13px] text-gray5">유효기간: {doc.validity}</p>}
+    </div>
+  );
+}
+
+function Accordion({ title, defaultOpen = false, children }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="border border-gray3 rounded-[14px] overflow-hidden">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between px-[24px] py-[18px] text-[20px] font-medium text-black"
+      >
+        {title}
+        <img src={open ? dropdownUp : dropdownDown} alt="" className="size-[20px]" />
+      </button>
+      {open && <div className="px-[24px] pb-[22px] flex flex-col gap-[12px] text-[16px] text-black">{children}</div>}
+    </div>
+  );
+}
+
+function BotBubble({ children }) {
+  return (
+    <div className="max-w-[720px] bg-gray1 rounded-[16px] rounded-tl-[4px] px-[22px] py-[16px] text-[17px] text-black whitespace-pre-wrap leading-relaxed">
+      {children}
+    </div>
+  );
+}
+
+function UserBubble({ children }) {
+  return (
+    <div className="self-end max-w-[720px] bg-green3 text-white rounded-[16px] rounded-tr-[4px] px-[22px] py-[16px] text-[17px]">
+      {children}
+    </div>
+  );
+}
+
+function VisaPicker({ onPick }) {
+  return (
+    <div className="w-[827px] mx-auto flex flex-col items-center gap-[30px] text-center">
+      <p className="text-[20px] text-gray6">데모용 화면이에요. 연장하실 체류자격을 선택해주세요.</p>
+      <div className="flex flex-col gap-[10px] w-full">
+        <p className="text-[18px] text-gray6 text-left">D-2 (유학)</p>
+        <div className="flex flex-wrap gap-[10px]">
+          {visas["D-2"].subtype_catalog.map((s) => (
+            <button
+              key={s.code}
+              onClick={() => onPick("D-2", s.code)}
+              className="border border-gray3 rounded-[10px] px-[18px] py-[12px] text-[16px] text-black hover:border-green3 hover:text-green3"
+            >
+              {s.code} · {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-col gap-[10px] w-full">
+        <p className="text-[18px] text-gray6 text-left">E-9 (비전문취업)</p>
+        <button
+          onClick={() => onPick("E-9", null)}
+          className="border border-gray3 rounded-[10px] px-[18px] py-[12px] text-[16px] text-black hover:border-green3 hover:text-green3 w-fit"
+        >
+          E-9 비자
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function StayChat() {
+  const [visaKey, setVisaKey] = useState(null);
+  const [subtype, setSubtype] = useState(null);
+  const [answers, setAnswers] = useState({});
+  const [transcript, setTranscript] = useState([]);
+  const [currentNode, setCurrentNode] = useState(null);
+  const [history, setHistory] = useState([]);
+  const scrollRef = useRef(null);
+
+  const visa = visaKey ? visas[visaKey] : null;
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [transcript, currentNode]);
+
+  const ctx = {
+    visa_subtype: subtype || visaKey,
+    registered_address: `${REGISTERED_ADDRESS.sido} ${REGISTERED_ADDRESS.sigungu}`,
+    selected_sido: answers.selected_sido,
+    fallback_reason: answers.fallback_reason,
+  };
+
+  // internal 노드는 화면에 보여주지 않고 계산만 한 뒤 다음 노드로 넘어간다
+  const resolveNode = (flow, id, currentAnswers) => {
+    let node = getNode(flow, id);
+    let nextAnswers = currentAnswers;
+    while (node?.type === "internal") {
+      if (node.id === "office_match") {
+        const sido = nextAnswers.selected_sido || REGISTERED_ADDRESS.sido;
+        const sigungu = nextAnswers.selected_sigungu || REGISTERED_ADDRESS.sigungu;
+        const office = matchOffice(sido, sigungu);
+        nextAnswers = { ...nextAnswers, matched_office: office };
+      }
+      node = getNode(flow, node.next);
+    }
+    return { node, nextAnswers };
+  };
+
+  const pushBot = (text) => setTranscript((t) => [...t, { type: "bot", text }]);
+  const pushUser = (text) => setTranscript((t) => [...t, { type: "user", text }]);
+
+  const goTo = (nodeId, nextAnswersInput) => {
+    setHistory((h) => [...h, { nodeId: currentNode?.id, answers, transcript }]);
+    const { node, nextAnswers } = resolveNode(visa.flow, nodeId, nextAnswersInput);
+    setAnswers(nextAnswers);
+    setCurrentNode(node);
+    if (node && node.type !== "question" && node.type !== "summary") {
+      pushBot(renderNodeText(node, nextAnswers));
+    } else if (node?.type === "question") {
+      pushBot(interpolate(node.text, { ...ctx, ...nextAnswers }));
+    }
+  };
+
+  const renderNodeText = (node, ans) => {
+    if (node.type === "document_list") return node.text;
+    if (node.type === "fallback") {
+      const base = ans.fallback_reason
+        ? interpolate(node.text_with_reason, { ...ctx, ...ans })
+        : node.text_without_reason;
+      return `${base} ${node.common_suffix}`;
+    }
+    return interpolate(node.text, { ...ctx, ...ans });
+  };
+
+  const start = (key, sub) => {
+    setVisaKey(key);
+    setSubtype(sub);
+    const v = visas[key];
+    const startAnswers = { visa_subtype: sub || key };
+    const { node, nextAnswers } = resolveNode(v.flow, "n_start", startAnswers);
+    setAnswers(nextAnswers);
+    setCurrentNode(node);
+    setTranscript([{ type: "bot", text: interpolate(node.text, { ...ctx, visa_subtype: sub || key }) }]);
+    setHistory([]);
+  };
+
+  const reset = () => {
+    setVisaKey(null);
+    setSubtype(null);
+    setAnswers({});
+    setTranscript([]);
+    setCurrentNode(null);
+    setHistory([]);
+  };
+
+  const goBack = () => {
+    const prev = history[history.length - 1];
+    if (!prev) return;
+    setHistory((h) => h.slice(0, -1));
+    setAnswers(prev.answers);
+    setTranscript(prev.transcript);
+    setCurrentNode(getNode(visa.flow, prev.nodeId));
+  };
+
+  const handleChoice = (choice) => {
+    pushUser(choice.label);
+    const nextAnswers = { ...answers, ...(choice.sets || {}) };
+    goTo(choice.next, nextAnswers);
+  };
+
+  const handleDropdown = (nodeId, key, value) => {
+    pushUser(value);
+    const nextAnswers = { ...answers, [key]: value };
+    goTo(nodeId, nextAnswers);
+  };
+
+  const handleContinue = () => {
+    goTo(currentNode.next, answers);
+  };
+
+  return (
+    <PageLayout title="체류 챗봇">
+      <div className="flex h-[689px] items-center justify-center w-[1620px] pl-[40px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[1620px] box-border px-[50px] py-[40px] flex flex-col gap-[20px]">
+          <div className="flex items-center justify-between shrink-0">
+            <p className="text-[20px] text-gray6">
+              {visaKey ? `${subtype || visaKey} 비자 연장 안내 챗봇` : "체류기간 연장 안내 챗봇 (데모)"}
+            </p>
+            {visaKey && (
+              <div className="flex items-center gap-[15px]">
+                {history.length > 0 && currentNode?.type !== "summary" && (
+                  <button onClick={goBack} className="text-[16px] text-gray6 hover:text-black">
+                    ◀ 이전으로
+                  </button>
+                )}
+                <button onClick={reset} className="text-[16px] text-gray6 hover:text-black">
+                  ↺ 처음부터 다시
+                </button>
+              </div>
+            )}
+          </div>
+
+          {!visaKey ? (
+            <div className="flex-1 min-h-0 flex items-center justify-center">
+              <VisaPicker onPick={start} />
+            </div>
+          ) : (
+            <>
+              <div ref={scrollRef} className="thin-scrollbar flex-1 min-h-0 overflow-y-auto flex flex-col gap-[16px] px-[10px]">
+                {transcript.map((m, i) =>
+                  m.type === "bot" ? <BotBubble key={i}>{m.text}</BotBubble> : <UserBubble key={i}>{m.text}</UserBubble>
+                )}
+
+                {currentNode?.type === "document_list" &&
+                  filterDocuments(visa.required_documents, currentNode.path, answers.reemployment).map((d) => (
+                    <DocumentCard key={d.name} doc={d} />
+                  ))}
+                {currentNode?.type === "document_list" && currentNode.tip && <BotBubble>{currentNode.tip}</BotBubble>}
+
+                {currentNode?.type === "summary" && (
+                  <Summary visa={visa} visaKey={visaKey} subtype={subtype} answers={answers} />
+                )}
+              </div>
+
+              {currentNode && currentNode.type !== "summary" && (
+                <div className="shrink-0 border-t border-gray2 pt-[20px] flex flex-col gap-[10px]">
+                  {currentNode.type === "question" && currentNode.input_type === "buttons" && (
+                    <div className="flex flex-wrap gap-[10px]">
+                      {currentNode.choices.map((c) => (
+                        <button
+                          key={c.label}
+                          onClick={() => handleChoice(c)}
+                          className="border border-gray3 rounded-[10px] px-[20px] py-[12px] text-[16px] text-black hover:border-green3 hover:text-green3"
+                        >
+                          {c.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {currentNode.type === "question" && currentNode.input_type === "dropdown" && (
+                    <DropdownInput node={currentNode} answers={answers} onSelect={handleDropdown} />
+                  )}
+
+                  {(currentNode.type === "notify" ||
+                    currentNode.type === "info" ||
+                    currentNode.type === "document_list" ||
+                    currentNode.type === "fallback") && (
+                    <button
+                      onClick={handleContinue}
+                      className="self-end bg-black text-white rounded-[10px] px-[24px] py-[12px] text-[16px]"
+                    >
+                      다음
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+    </PageLayout>
+  );
+}
+
+function DropdownInput({ node, answers, onSelect }) {
+  const [value, setValue] = useState("");
+  const options = node.options_ref === "sido_list" ? sido_list : region_dropdown_index[answers.selected_sido]?.map((r) => r.시군구) || [];
+  const key = node.options_ref === "sido_list" ? "selected_sido" : "selected_sigungu";
+
+  return (
+    <div className="flex items-center gap-[10px]">
+      <select
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        className="border border-gray3 rounded-[10px] h-[48px] px-[16px] text-[16px] text-black flex-1"
+      >
+        <option value="">선택해주세요</option>
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
+      </select>
+      <button
+        disabled={!value}
+        onClick={() => value && onSelect(node.next, key, value)}
+        className={`rounded-[10px] px-[20px] py-[12px] text-[16px] text-white ${value ? "bg-black" : "bg-gray3"}`}
+      >
+        확인
+      </button>
+    </div>
+  );
+}
+
+function Summary({ visa, visaKey, subtype, answers }) {
+  const office = answers.matched_office;
+
+  return (
+    <div className="flex flex-col gap-[14px] mt-[10px]">
+      <BotBubble>정리해드릴게요! 아래 항목을 눌러서 자세히 확인해보세요.</BotBubble>
+
+      {visaKey === "D-2" &&
+        (() => {
+          const sub = visa.subtype_catalog.find((s) => s.code === subtype);
+          const cycleRule = visa.eligibility_rules.find((r) => r.id === sub.group);
+          return (
+            <>
+              <Accordion title={visa.summary_categories.cat_subtype.title} defaultOpen>
+                <p>현재 세부유형: {subtype} · {sub.label}</p>
+              </Accordion>
+              <Accordion title={visa.summary_categories.cat_cycle_and_cap.title}>
+                <p>{visa.summary_categories.cat_cycle_and_cap.text}</p>
+                {cycleRule?.cycle && <p className="font-medium">{cycleRule.cycle}</p>}
+                {cycleRule?.cap_sentence_1 && (
+                  <p className="font-medium">
+                    {cycleRule.cap_sentence_1} {cycleRule.cap_sentence_2}
+                  </p>
+                )}
+                {cycleRule?.example && <p className="text-gray7">{cycleRule.example}</p>}
+                <p className="text-[14px] text-gray6">{visa.summary_categories.cat_cycle_and_cap.hard_cap_note}</p>
+              </Accordion>
+              <Accordion title={visa.summary_categories.cat_documents.title}>
+                {visa.required_documents.map((d) => (
+                  <DocumentCard key={d.name} doc={d} />
+                ))}
+              </Accordion>
+              <Accordion title={visa.summary_categories.cat_university_tier.title}>
+                <p className="whitespace-pre-wrap">{visa.summary_categories.cat_university_tier.text}</p>
+              </Accordion>
+              <OfficeAccordion title={visa.summary_categories.cat_office.title} office={office} />
+              <ProcessAccordion title={visa.summary_categories.cat_process.title} />
+            </>
+          );
+        })()}
+
+      {visaKey === "E-9" &&
+        (() => {
+          const path = answers.path === "jobseeker" ? "job_seeker_exception" : "employed_extension";
+          const isFallback = answers.path === "unclear" || !!answers.fallback_reason;
+          const label = visa.path_labels[answers.path === "jobseeker" ? "job_seeker_exception" : answers.path === "employed" ? "employed_extension" : "unclear_fallback"];
+          const showPathBox = !(answers.path === "jobseeker" && !isFallback);
+          const docs = isFallback && answers.path === "unclear" ? [] : filterDocuments(visa.required_documents, path, answers.reemployment);
+
+          return (
+            <>
+              {showPathBox && (
+                <Accordion title={visa.summary_categories.cat_path.title} defaultOpen>
+                  <p>
+                    현재 경로는 {label.label}{label.copula}.
+                    {isFallback && " ⚠ 자격 요건이 확인되지 않아서 안내가 제한적일 수 있어요 — 아래 관할청에 꼭 문의해보세요."}
+                  </p>
+                </Accordion>
+              )}
+              {docs.length > 0 && (
+                <Accordion title={visa.summary_categories.cat_documents.title}>
+                  {docs.map((d) => (
+                    <DocumentCard key={d.name} doc={d} />
+                  ))}
+                </Accordion>
+              )}
+              <OfficeAccordion title={visa.summary_categories.cat_office.title} office={office} />
+              <ProcessAccordion title={visa.summary_categories.cat_process.title} />
+            </>
+          );
+        })()}
+    </div>
+  );
+}
+
+function OfficeAccordion({ title, office }) {
+  return (
+    <Accordion title={title}>
+      {office ? (
+        <>
+          <p className="font-medium">{office.기관명}</p>
+          <p className="text-gray7">{office.주소}</p>
+          <p className="text-gray7">{office.전화}</p>
+        </>
+      ) : (
+        <p>
+          관할청을 찾지 못했어요. 하이코리아 대표번호 {shared.help_line.phone}({shared.help_line.desc})로 문의해주세요.
+        </p>
+      )}
+    </Accordion>
+  );
+}
+
+function ProcessAccordion({ title }) {
+  return (
+    <Accordion title={title}>
+      {shared.process_overview.steps.map((s) => (
+        <p key={s}>{s}</p>
+      ))}
+      <p className="text-[14px] text-gray6 whitespace-pre-wrap">{shared.online_application.caveat}</p>
+      <p className="text-[14px] text-[#b91f1f]">{shared.process_overview.penalty_note}</p>
+    </Accordion>
+  );
+}

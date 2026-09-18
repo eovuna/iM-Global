@@ -1,0 +1,21 @@
+// 번역 기능에서 사용하는 국가/언어/통화 목록
+export const languages = [
+  { country: "대한민국", language: "한국어", languageCode: "ko", currency: "대한민국 원", currencyCode: "KRW" },
+  { country: "미국", language: "영어", languageCode: "en", currency: "미국 달러", currencyCode: "USD" },
+  { country: "베트남", language: "베트남어", languageCode: "vi", currency: "베트남 동", currencyCode: "VND" },
+  { country: "우즈베키스탄", language: "우즈베크어", languageCode: "uz", currency: "우즈베키스탄 숨", currencyCode: "UZS" },
+  { country: "필리핀", language: "타갈로그어", languageCode: "tl", currency: "필리핀 페소", currencyCode: "PHP" },
+  { country: "캄보디아", language: "크메르어", languageCode: "km", currency: "캄보디아 리엘", currencyCode: "KHR" },
+  { country: "네팔", language: "네팔어", languageCode: "ne", currency: "네팔 루피", currencyCode: "NPR" },
+  { country: "인도네시아", language: "인도네시아어", languageCode: "id", currency: "인도네시아 루피아", currencyCode: "IDR" },
+  { country: "태국", language: "태국어", languageCode: "th", currency: "태국 바트", currencyCode: "THB" },
+  { country: "미얀마", language: "버마어", languageCode: "my", currency: "미얀마 짯", currencyCode: "MMK" },
+  { country: "몽골", language: "몽골어", languageCode: "mn", currency: "몽골 투그릭", currencyCode: "MNT" },
+  { country: "일본", language: "일본어", languageCode: "ja", currency: "일본 엔", currencyCode: "JPY" },
+  { country: "스리랑카", language: "싱할라어", languageCode: "si", currency: "스리랑카 루피", currencyCode: "LKR" },
+  { country: "대만", language: "만다린어", languageCode: "zh-TW", currency: "신타이완 달러", currencyCode: "TWD" },
+  { country: "카자흐스탄", language: "카자흐어", languageCode: "kk", currency: "카자흐스탄 텡게", currencyCode: "KZT" },
+  { country: "파키스탄", language: "우르두어", languageCode: "ur", currency: "파키스탄 루피", currencyCode: "PKR" },
+  { country: "방글라데시", language: "벵골어", languageCode: "bn", currency: "방글라데시 타카", currencyCode: "BDT" },
+  { country: "키르기스스탄", language: "키르기스어", languageCode: "ky", currency: "키르기스스탄 솜", currencyCode: "KGS" },
+];
