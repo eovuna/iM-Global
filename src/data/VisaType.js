@@ -1,4 +1,3 @@
-// 체류자격(비자) 전체 코드 목록 (알파벳별 그룹, 하위 세부코드는 children으로)
 export const visaTypes = {
   C: [
     { code: "C-1", name: "일시취재", period: "90일" },
@@ -257,7 +256,6 @@ export const visaTypes = {
   ],
 };
 
-// 체류자격 코드로 기간("2년"/"90일"/"1년6개월")을 조회 (하위코드는 상위코드 기간을 따름)
 export function findVisaPeriod(code) {
   for (const group of Object.values(visaTypes)) {
     for (const v of group) {
@@ -268,7 +266,6 @@ export function findVisaPeriod(code) {
   return null;
 }
 
-// 발급일에 기간을 더해 만료일 계산
 export function addPeriod(issueDate, period) {
   const date = new Date(issueDate);
   const year = period.match(/(\d+)년/);

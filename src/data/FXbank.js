@@ -1,4 +1,3 @@
-// 해외송금 국가별 은행 목록 (국가 / 은행명 / SWIFT 코드)
 const fxBanks = [
   {
     country: "캄보디아",

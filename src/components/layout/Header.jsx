@@ -5,7 +5,7 @@ import MegaMenu from "./MegaMenu";
 import searchIcon from "../../assets/icon/search_bk.png";
 
 export default function Header() {
-  const [openMenu, setOpenMenu] = useState(null); // 'finance' | 'stay' | null
+  const [openMenu, setOpenMenu] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const { isLoggedIn, logout } = useAuth();
   const navigate = useNavigate();

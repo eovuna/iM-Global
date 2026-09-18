@@ -19,7 +19,6 @@ import pakistan from "../assets/flag/pakistan.png";
 import bangladesh from "../assets/flag/bangladesh.png";
 import kyrgyzstan from "../assets/flag/kyrgyzstan.png";
 
-// 통화/국가 코드 → 국기 이미지 매핑
 const flagMap = {
   KRW: korea,
   USD: usa,

@@ -11,7 +11,6 @@ import { findVisaPeriod, addPeriod } from "../../data/VisaType";
 
 const COUNTRY_FLAGS = { vietnam };
 
-// 만료일까지 남은 일수를 "D-N" / "D-Day" / "D+N"(만료 지남) 형태로 변환
 function formatDday(expiryDate) {
   const diffMs = expiryDate.getTime() - Date.now();
   const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
@@ -66,7 +65,6 @@ function UserInfoCard() {
 }
 
 function MyAccountCard() {
-  // 금액 표시 ON = 금액이 보임, OFF = 금액이 안 보임(숨김), 기본값은 ON(금액 보임)
   const [amountVisible, setAmountVisible] = useState(true);
 
   return (

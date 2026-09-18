@@ -9,7 +9,6 @@ import dropdownUp from "../assets/icon/dropdown_up.png";
 
 const alphabets = Object.keys(visaTypes);
 
-// 만료일까지 남은 일수 (D-day)
 function computeDday(expiryDate) {
   const diffMs = expiryDate.getTime() - Date.now();
   return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
@@ -162,7 +161,6 @@ export default function StayReg() {
               )}
             </div>
           </div>
-          {/* 사진 업로드/인식 UI는 추후 추가 예정 - 지금은 만들지 않음 */}
         </div>
 
         <div className="flex flex-col h-[689px] justify-between">

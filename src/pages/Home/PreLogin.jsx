@@ -13,9 +13,7 @@ import exchangeDown from "../../assets/icon/exchange_down.png";
 import dropdownDown from "../../assets/icon/dropdown_down.png";
 import dropdownUp from "../../assets/icon/dropdown_up.png";
 
-// 언어명 -> 국기 이미지 (languages.js의 currencyCode로 flagMap과 매칭)
 const LANG_FLAGS = Object.fromEntries(languages.map((l) => [l.language, flagMap[l.currencyCode]]));
-// 언어명 -> 음성 인식용 언어 코드 (Web Speech API)
 const LANG_CODES = Object.fromEntries(languages.map((l) => [l.language, l.languageCode]));
 
 function LangSelect({ value, onChange }) {

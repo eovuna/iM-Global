@@ -1,4 +1,3 @@
-// 데모 로그인 계정 (실제로는 서버 인증, 지금은 프론트에서만 비교)
 export const demoLoginId = "imground";
 export const demoLoginPassword = "123456";
 
@@ -18,7 +17,6 @@ export const accountTransactions = [
   { time: "2026.09.11 08:16:37", name: "전기자전거", amount: -1260, balance: 109260 },
 ];
 
-// PIN 데모용 - 실제로는 서버 검증, 지금은 프론트에서만 비교 (이체/해외송금 확인 모달에서 공용으로 사용)
 export const demoUserPin = "123456";
 
 export const withdrawableAmount = 100000;
@@ -31,7 +29,6 @@ export const initialRecentSent = [
   { name: "정하윤", bank: "카카오뱅크", no: "0000-00-0000000", favorite: false },
 ];
 
-// 기본 고정 4개 통화 (FX 환율 변환, 홈 화면 기본 환율 위젯 공용)
 export const mainCurrencies = ["USD", "EUR", "CNY", "JPY"];
 
 export const remitHistoryTabs = ["전체", "처리중", "완료", "반려"];
@@ -68,7 +65,6 @@ export const remitHistory = [
   },
 ];
 
-// 해외송금 국가 - 통화, swift 은행 목록 (국가 선택 시 해당 국가 은행만 노출)
 export const remitCountries = [
   {
     code: "CNY",
@@ -104,19 +100,12 @@ export const remitCountries = [
 
 export const recentRemitCountries = ["중국", "태국", "우즈베키스탄"];
 
-// 송금 목적 드롭다운 (추후 확정 리스트로 교체 예정)
 export const remitPurposes = ["용돈·생활비", "학비", "수입대금", "월급", "이민자금"];
 
-// 환율 API가 커버하지 않는 통화용 대체 환율 (송금 금액 페이지, 1단위 = ? KRW)
 export const remitAmountFallbackRates = { VND: 0.052, NPR: 0.071 };
-// USD 실시간 환율을 못 불러왔을 때 쓰는 대체값 (수수료 구간 계산용)
 export const fallbackUsdKrw = 1350;
-// 송금 확인/완료 화면에서 "받는 금액" 계산에 쓰는 대체 환율
 export const remitFallbackRates = { CNY: 0.0053, VND: 0.052, NPR: 0.071 };
 
-// 로그인 사용자 정보 - 이름/국가/체류자격/외국인등록번호/발급일자 (홈 화면 사용자 카드, 체류 등록 화면, 이체 완료 화면 "보낸 분"에서 공용으로 사용)
-// country는 flagMap 키(통화코드)가 아니라 asset 파일명(예: "vietnam")과 매칭해서 국기 이미지를 찾는다.
-// expiryDate는 저장하지 않고, visa(체류자격 기간)와 issueDate를 기준으로 그때그때 계산한다.
 export const currentUser = {
   name: "Zheng yunxia",
   country: "vietnam",

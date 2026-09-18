@@ -12,7 +12,6 @@ import dropdownDown from "../../assets/icon/dropdown_down.png";
 import dropdownUp from "../../assets/icon/dropdown_up.png";
 import arrowRight from "../../assets/icon/arrow_right.png";
 
-// 그 외에는 languages.js에 등록된 통화만 사용 (한국/KRW 제외)
 const EXTRA_CURRENCIES = languages
   .map((l) => l.currencyCode)
   .filter((code) => code !== "KRW" && !mainCurrencies.includes(code));
@@ -173,7 +172,7 @@ export default function FX() {
               <span>송금내역</span>
               <Link
                 to="/remit"
-                className="absolute right-0 top-1/2 -translate-y-1/2 bg-[#00a08a] text-white rounded-[7px] h-[50px] w-[140px] box-border p-[10px] flex items-center justify-center text-[20px] font-medium"
+                className="absolute top-1/2 right-0 -translate-y-1/2 bg-[#00a08a] text-white rounded-[7px] h-[50px] w-[140px] box-border p-[10px] flex items-center justify-center text-[20px] font-medium"
               >
                 송금하기
               </Link>
