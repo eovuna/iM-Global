@@ -26,7 +26,7 @@ function LangSelect({ value, onChange }) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full h-full bg-white border border-[#d9d9d9] rounded-[10px] box-border flex items-center justify-between pt-[13px] pr-[10px] pb-[15px] pl-[15px] gap-[20px] text-[20px] text-black"
+        className="w-full h-full bg-white border border-[#d9d9d9] rounded-[10px] box-border flex items-center justify-between pt-[13px] pb-[15px] pl-[15px] pr-[10px] gap-[20px] text-[20px] text-black"
       >
         <div className="flex items-center gap-[18px] shrink-0">
           <img src={LANG_FLAGS[value]} alt="" className="w-[45.4px] h-[45.4px] rounded-full object-cover border-[0.5px] border-gray1" />
@@ -142,7 +142,7 @@ function TranslationPanel({ source, setSource, target, setTarget, inputText, set
         </button>
         <LangSelect value={target} onChange={(e) => setTarget(e.target.value)} />
       </div>
-      <div className="relative w-full h-[215px] box-border rounded-[13px] bg-white border border-[#d9d9d9] flex items-center pt-[20px] pr-[5px] pb-[20px] pl-[30px]">
+      <div className="relative w-full h-[215px] box-border rounded-[13px] bg-white border border-[#d9d9d9] flex items-center pt-[20px] pb-[20px] pl-[30px] pr-[5px]">
         <textarea
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
@@ -151,7 +151,7 @@ function TranslationPanel({ source, setSource, target, setTarget, inputText, set
         />
         <img src={volume} alt="volume" className="absolute bottom-[20px] right-[46px] w-[25px] h-[25px]" />
       </div>
-      <div className="relative w-full h-[215px] box-border rounded-[13px] bg-[#f1f1f1] flex items-center pt-[20px] pr-[5px] pb-[20px] pl-[30px]">
+      <div className="relative w-full h-[215px] box-border rounded-[13px] bg-[#f1f1f1] flex items-center pt-[20px] pb-[20px] pl-[30px] pr-[5px]">
         <img src={volume} alt="volume" className="absolute bottom-[20px] right-[46px] w-[25px] h-[25px]" />
       </div>
     </div>
@@ -215,7 +215,7 @@ export function ExchangeRateWidget() {
   const homeRates = mainCurrencies.map((code) => rates.find((r) => r.currencyCode === code)).filter(Boolean);
 
   return (
-    <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] px-[30px] py-[20px] flex flex-col gap-[17px] w-[422px] h-[300px] shrink-0">
+    <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] py-[20px] px-[30px] flex flex-col gap-[17px] w-[422px] h-[300px] shrink-0">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-[20px] text-[18px]">
           <span className="text-[#838383]">{fetchedAt ? formatFetchedAt(fetchedAt) : loading ? "불러오는 중..." : "-"}</span>
@@ -264,7 +264,7 @@ export default function PreLogin() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
-      <div className="max-w-[1920px] mx-auto px-[130px] pt-[30px] pb-[80px] flex flex-col gap-[41px]">
+      <div className="max-w-[1920px] mx-auto pt-[30px] pb-[80px] px-[130px] flex flex-col gap-[41px]">
         <div className="flex gap-[55px] items-start">
           <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] p-[55px] flex items-start justify-between w-[1168px]">
             <TranslateSection />

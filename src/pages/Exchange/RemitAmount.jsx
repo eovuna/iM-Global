@@ -36,7 +36,7 @@ export default function RemitAmount() {
   return (
     <PageLayout title="해외송금">
       <div className="flex h-[689px] items-center gap-[70px] w-[1620px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[600px] shrink-0 box-border px-[70px] py-[80px] flex flex-col">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[600px] shrink-0 box-border py-[80px] px-[70px] flex flex-col">
           <div className="flex flex-col w-full">
             <p className="text-[26px] text-black mb-[37px]">얼마를 보내시나요?</p>
             <div className="flex flex-col gap-[10px] w-[458px] mb-[30px]">
@@ -72,7 +72,7 @@ export default function RemitAmount() {
             </div>
             <div className="flex flex-col gap-[10px] w-[458px] mb-[30px]">
               <p className="text-[22px] font-normal text-black">보내는 금액</p>
-              <div className="border border-gray3 rounded-[8px] px-[30px] py-[20px] flex items-center justify-between gap-[30px]">
+              <div className="border border-gray3 rounded-[8px] py-[20px] px-[30px] flex items-center justify-between gap-[30px]">
                 <input
                   value={amount.toLocaleString()}
                   onChange={(e) => setAmount(Number(e.target.value.replace(/\D/g, "")) || 0)}
@@ -110,20 +110,20 @@ export default function RemitAmount() {
         </div>
 
         <div className="flex flex-col h-[689px] items-end justify-between w-[950px] shrink-0">
-          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[590px] w-[950px] box-border px-[70px] py-[80px] flex flex-col gap-[30px]">
+          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[590px] w-[950px] box-border py-[80px] px-[70px] flex flex-col gap-[30px]">
             <p className="text-[26px] text-black">필요서류를 제출해주세요</p>
             <div className="flex flex-col gap-[20px] w-full">
               <p className="text-[22px] font-normal text-black">금액 구간별 필요서류 안내</p>
               <div className="flex flex-col gap-[12px] w-full text-black">
-                <div className={`border border-gray3 rounded-[8px] px-[30px] py-[14px] flex flex-col gap-[8px] ${isUnder5M ? "bg-gray1" : "bg-white"}`}>
+                <div className={`border border-gray3 rounded-[8px] py-[14px] px-[30px] flex flex-col gap-[8px] ${isUnder5M ? "bg-gray1" : "bg-white"}`}>
                   <p className="text-[20px] font-medium">건당 500만원 미만</p>
                   <p className="text-[18px]">서류 제출 불필요</p>
                 </div>
-                <div className={`border border-gray3 rounded-[8px] px-[30px] py-[14px] flex flex-col gap-[8px] ${!isUnder5M ? "bg-gray1" : "bg-white"}`}>
+                <div className={`border border-gray3 rounded-[8px] py-[14px] px-[30px] flex flex-col gap-[8px] ${!isUnder5M ? "bg-gray1" : "bg-white"}`}>
                   <p className="text-[20px] font-medium">건당 500만원 이상</p>
                   <p className="text-[18px]">송금 목적 증빙서류 (근로계약서, 급여명세서 등)</p>
                 </div>
-                <div className="border border-gray3 rounded-[8px] px-[30px] py-[14px] flex flex-col gap-[8px]">
+                <div className="border border-gray3 rounded-[8px] py-[14px] px-[30px] flex flex-col gap-[8px]">
                   <p className="text-[20px] font-medium">연간 누계 한도 초과</p>
                   <p className="text-[18px]">추가 신고서류 (관할 기관 안내 확인 필요)</p>
                 </div>

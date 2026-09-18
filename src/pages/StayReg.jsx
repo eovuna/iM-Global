@@ -58,7 +58,7 @@ export default function StayReg() {
   return (
     <PageLayout title="체류 등록">
       <div className="flex h-[689px] items-start gap-[70px] w-[1620px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[928px] box-border px-[50px] py-[40px] flex flex-col gap-[40px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[928px] box-border py-[40px] px-[50px] flex flex-col gap-[40px]">
           <p className="text-[26px] text-black">체류자격 등록</p>
           <div className="flex flex-col gap-[10px] px-[30px] w-[827px]">
             <div className="flex items-center justify-between gap-[20px] relative w-full">
@@ -104,7 +104,7 @@ export default function StayReg() {
                       </button>
                     ))}
                   </div>
-                  <div className="thin-scrollbar flex flex-col gap-[15px] pl-[30px] pr-[30px] pb-[20px] flex-1 min-h-0 overflow-y-auto">
+                  <div className="thin-scrollbar flex flex-col gap-[15px] pb-[20px] pl-[30px] pr-[30px] flex-1 min-h-0 overflow-y-auto">
                     {Object.entries(visibleGroups).map(([letter, items]) => (
                       <div key={letter} className="flex flex-col gap-[15px]">
                         {items.map((v) => (
@@ -166,7 +166,7 @@ export default function StayReg() {
         </div>
 
         <div className="flex flex-col h-[689px] justify-between">
-          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[350px] w-[609px] box-border px-[50px] py-[40px] flex flex-col gap-[25px]">
+          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[350px] w-[609px] box-border py-[40px] px-[50px] flex flex-col gap-[25px]">
             <p className="text-[26px] text-black">체류정보</p>
             <div className="flex flex-col gap-[8px] px-[30px] w-[508px] text-[22px] text-black">
               {[
@@ -183,7 +183,7 @@ export default function StayReg() {
               ))}
             </div>
           </div>
-          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[290px] w-[609px] box-border px-[50px] pt-[60px] pb-[40px] flex flex-col justify-center">
+          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[290px] w-[609px] box-border pt-[60px] pb-[40px] px-[50px] flex flex-col justify-center">
             <div className="flex flex-col gap-[20px] items-center w-[508px]">
               <div className="flex items-center justify-between w-full">
                 <p className="text-[26px] text-black">체류 만료일</p>

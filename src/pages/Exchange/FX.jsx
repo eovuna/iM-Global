@@ -49,7 +49,7 @@ export default function FX() {
   return (
     <PageLayout title="외환">
       <div className="flex gap-[70px] items-start w-[1620px] h-[689px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[620px] shrink-0 box-border pl-[70px] pr-[40px] py-[80px] flex flex-col">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[620px] shrink-0 box-border py-[80px] pl-[70px] pr-[40px] flex flex-col">
           <div className="flex flex-col w-[459px] mb-[60px]">
             <p className="text-[26px] text-black mb-[40px]">환율</p>
             <div className="flex items-center gap-[18px]">
@@ -167,7 +167,7 @@ export default function FX() {
           </div>
         </div>
 
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[930px] shrink-0 box-border px-[70px] py-[80px] flex flex-col gap-[70px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[930px] shrink-0 box-border py-[80px] px-[70px] flex flex-col gap-[70px]">
           <div className="flex flex-col gap-[40px]">
             <div className="relative text-[26px] text-black">
               <span>송금내역</span>

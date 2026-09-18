@@ -12,7 +12,7 @@ export default function Header() {
 
   return (
     <div className="relative w-full bg-white" onMouseLeave={() => setOpenMenu(null)}>
-      <div className="flex items-center justify-between box-border pl-[150px] pr-[130px] py-[40px]">
+      <div className="flex items-center justify-between box-border py-[40px] pl-[150px] pr-[130px]">
         <div className="flex items-center gap-[110px]">
           <Link to="/" className="text-[50px] font-['Cal_Sans'] text-[#666] whitespace-nowrap">
             iM Global
@@ -39,7 +39,7 @@ export default function Header() {
                 type="text"
                 autoFocus
                 placeholder="검색"
-                className="bg-gray1 rounded-[18px] w-[300px] px-[30px] py-[10px] text-[23px] text-black outline-none"
+                className="bg-gray1 rounded-[18px] w-[300px] py-[10px] px-[30px] text-[23px] text-black outline-none"
               />
             )}
             <button
