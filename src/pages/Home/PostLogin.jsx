@@ -119,7 +119,7 @@ export default function PostLogin() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
-      <div className="max-w-[1920px] mx-auto px-[clamp(24px,6.77vw,130px)] pt-[30px] pb-[80px] flex gap-[55px] items-stretch">
+      <div className="max-w-[1920px] mx-auto px-[130px] pt-[30px] pb-[80px] flex gap-[55px] items-stretch">
         <div className="flex flex-col">
           <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] p-[55px] flex items-start justify-between w-[1168px]">
             <TranslateSection />
