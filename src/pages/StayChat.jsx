@@ -427,6 +427,7 @@ function Summary({ visa, visaKey, subtype, answers }) {
           const label = visa.path_labels[answers.path === "jobseeker" ? "job_seeker_exception" : answers.path === "employed" ? "employed_extension" : "unclear_fallback"];
           const showPathBox = !(answers.path === "jobseeker" && !isFallback);
           const docs = isFallback && answers.path === "unclear" ? [] : filterDocuments(visa.required_documents, path, answers.reemployment);
+          const ruleInfo = answers.path === "unclear" ? null : visa.eligibility_rules.find((r) => r.id === path);
 
           return (
             <>
@@ -436,6 +437,8 @@ function Summary({ visa, visaKey, subtype, answers }) {
                     현재 경로는 {label.label}{label.copula}.
                     {isFallback && " ⚠ 자격 요건이 확인되지 않아서 안내가 제한적일 수 있어요 — 아래 관할청에 꼭 문의해보세요."}
                   </p>
+                  {ruleInfo?.grants && <p className="text-gray7 break-words">{ruleInfo.grants}</p>}
+                  {ruleInfo?.example && <p className="text-gray7 break-words">{ruleInfo.example}</p>}
                 </Accordion>
               )}
               {docs.length > 0 && (
