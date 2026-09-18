@@ -55,22 +55,6 @@ function LangSelect({ value, onChange }) {
   );
 }
 
-function Footer() {
-  return (
-    <div className="flex flex-col gap-2 text-[16px] text-black pt-6">
-      <div className="flex gap-10">
-        <span className="w-[60px] whitespace-nowrap">본점</span>
-        <span>대구광역시 수성구 달구벌대로 2310(수성동2가, 아이엠뱅크 본점)</span>
-      </div>
-      <div className="flex gap-10">
-        <span className="w-[60px] whitespace-nowrap">대표전화</span>
-        <span>1566-5050 / 1588-5050</span>
-      </div>
-      <div>Copyright © iM GROUND, All Rights Reserved.</div>
-    </div>
-  );
-}
-
 function VoiceRecorder({ recording, onToggle }) {
   return (
     <div className="flex flex-col items-center gap-[100px] w-[425px] pt-[70px]">
@@ -252,6 +236,22 @@ export function ExchangeRateWidget() {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+function Footer() {
+  return (
+    <div className="flex flex-col gap-2 text-[16px] text-black pt-6">
+      <div className="flex gap-10">
+        <span className="w-[60px] whitespace-nowrap">본점</span>
+        <span>대구광역시 수성구 달구벌대로 2310(수성동2가, 아이엠뱅크 본점)</span>
+      </div>
+      <div className="flex gap-10">
+        <span className="w-[60px] whitespace-nowrap">대표전화</span>
+        <span>1566-5050 / 1588-5050</span>
+      </div>
+      <div>Copyright © iM GROUND, All Rights Reserved.</div>
     </div>
   );
 }
