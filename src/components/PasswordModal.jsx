@@ -15,7 +15,7 @@ export default function PasswordModal({ onCancel, onConfirm, confirmLabel = "이
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div
         className="bg-white border-[0.8px] border-gray4 rounded-[23px] p-[100px] flex flex-col items-center w-[814px] h-[575px] box-border"
-        style={scale < 1 ? { transform: `scale(${scale})` } : undefined}
+        style={scale !== 1 ? { transform: `scale(${scale})` } : undefined}
       >
         <div className="flex flex-col items-center gap-[20px] mb-[50px]">
           <p className="text-[26px] text-black">간편비밀번호 6자리를 입력하세요</p>
