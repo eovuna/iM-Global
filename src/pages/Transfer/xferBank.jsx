@@ -38,7 +38,7 @@ export default function XferBank() {
     if (!bankOpen || !cardRef.current || !bankButtonRef.current) return;
     const cardBottom = cardRef.current.getBoundingClientRect().bottom;
     const buttonBottom = bankButtonRef.current.getBoundingClientRect().bottom;
-    setBankDropdownHeight(cardBottom - buttonBottom - 10);
+    setBankDropdownHeight(cardBottom - buttonBottom - 10 + 10);
   }, [bankOpen]);
 
   const toggleFavorite = (idx) => {
