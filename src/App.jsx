@@ -15,7 +15,6 @@ import RemitDone from "./pages/Exchange/RemitDone";
 import StayReg from "./pages/StayReg";
 import StayChat from "./pages/StayChat";
 
-// 로그인 여부에 따라 홈 화면 분기 (app에서 라우팅으로 처리)
 function HomeRoute() {
   const { isLoggedIn } = useAuth();
   return isLoggedIn ? <PostLogin /> : <PreLogin />;

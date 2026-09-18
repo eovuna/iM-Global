@@ -6,7 +6,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* iM Global design tokens (from Figma color styles) */
 :root {
   --color-black: #000000;
   --color-white: #ffffff;
@@ -30,7 +29,6 @@ body {
   color: var(--color-black);
 }
 
-/* gray6 text is descriptive-only and must never look clickable */
 .label-static {
   color: var(--color-gray6);
   pointer-events: none;

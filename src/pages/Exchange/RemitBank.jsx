@@ -10,13 +10,10 @@ import searchGray from "../../assets/icon/search_gray.png";
 import dropdownDown from "../../assets/icon/dropdown_down.png";
 import dropdownUp from "../../assets/icon/dropdown_up.png";
 
-// 국가명 -> 통화코드 (languages.js 기준, flagMap과 매칭)
 const COUNTRY_CURRENCY = Object.fromEntries(languages.map((l) => [l.country, l.currencyCode]));
 
-// 국가명 -> 은행 목록 (FXbank.js 기준)
 const FX_BANKS_BY_COUNTRY = Object.fromEntries(fxBanks.map((fb) => [fb.country, fb.banks]));
 
-// "전체 국가" 목록: languages.js 기준 (영어/미국, 대한민국 제외) + languages.js에 없는 remitCountries(중국 등) 추가
 const LANGUAGE_COUNTRIES = languages
   .filter((l) => l.language !== "영어" && l.country !== "대한민국")
   .map((l) => ({

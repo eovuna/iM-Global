@@ -7,10 +7,6 @@ export default function PasswordModal({ onCancel, onConfirm, confirmLabel = "이
   const { value, status, setDigits } = usePinVerification(onConfirm);
   const scale = useContext(ScaleContext);
 
-  // 화면 전체를 덮는 오버레이라서, 뷰포트 스케일링 래퍼(transform 적용) 밖으로
-  // portal을 태워 실제 브라우저 뷰포트 기준으로 위치가 잡히게 한다. 오버레이
-  // 자체는 스케일 안 걸린 실제 화면을 그대로 덮어야 하니 놔두고, 안쪽 카드만
-  // 같은 scale로 축소해서 나머지 화면과 비율이 맞게 한다.
   return createPortal(
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div
@@ -38,7 +34,6 @@ export default function PasswordModal({ onCancel, onConfirm, confirmLabel = "이
             />
           ))}
 
-          {/* 실제 키보드 입력을 받는 숨김 input - 사용자가 직접 타이핑 */}
           <input
             type="tel"
             inputMode="numeric"

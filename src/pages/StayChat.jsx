@@ -7,7 +7,6 @@ import dropdownUp from "../assets/icon/dropdown_up.png";
 const { shared, visas } = chatData;
 const { sido_list, region_dropdown_index, offices_by_name } = shared.office_lookup;
 
-// 등록된 체류지 주소 (실제로는 로그인한 사용자의 등록 주소를 씀)
 const REGISTERED_ADDRESS = { sido: "서울특별시", sigungu: "강남구" };
 
 function interpolate(text, ctx) {
@@ -25,7 +24,6 @@ function matchOffice(sido, sigungu) {
   return { name: entry.대표_관할청, ...offices_by_name[entry.대표_관할청] };
 }
 
-// E-9 문서 목록을 경로(path)와 재고용 여부에 맞춰 필터링
 function filterDocuments(docs, path, reemployment) {
   return docs.filter((d) => {
     if (!d.applies_to?.includes(path)) return false;
@@ -151,7 +149,6 @@ export default function StayChat() {
     fallback_reason: answers.fallback_reason,
   };
 
-  // internal 노드는 화면에 보여주지 않고 계산만 한 뒤 다음 노드로 넘어간다
   const resolveNode = (flow, id, currentAnswers) => {
     let node = getNode(flow, id);
     let nextAnswers = currentAnswers;
@@ -347,7 +344,6 @@ function DropdownInput({ node, answers, onSelect }) {
           <img src={open ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[18px] shrink-0" />
         </button>
 
-        {/* 챗봇 창 아래쪽에 붙어있는 입력창이라, 아래로 펼치면 화면 밖으로 잘려서 항상 위쪽으로 펼친다 */}
         {open && (
           <div className="thin-scrollbar absolute bottom-full left-0 mb-[8px] w-full max-h-[240px] overflow-y-auto bg-white border border-gray3 rounded-[10px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] z-10">
             {options.map((o) => (

@@ -8,9 +8,6 @@ import {
   indexAfterDigitCount,
 } from "../utils/accountNumber";
 
-// 은행별 계좌번호 자동 하이픈 입력 컴포넌트.
-// value/onChange는 하이픈이 제거된 순수 숫자(raw)를 기준으로 동작하고,
-// 화면에 보이는 하이픈 포맷은 bank에 매핑된 그룹 단위로 내부에서 계산해 렌더링한다.
 export default function BankAccountNumberInput({
   bank,
   value,
@@ -43,11 +40,10 @@ export default function BankAccountNumberInput({
     commit(stripToDigits(nativeValue), digitsBeforeCursor);
   };
 
-  // 하이픈 바로 뒤에서 백스페이스를 누르면 하이픈 앞 숫자까지 함께 지운다.
   const handleKeyDown = (e) => {
     if (e.key !== "Backspace") return;
     const el = e.target;
-    if (el.selectionStart !== el.selectionEnd) return; // 범위 선택 중이면 기본 동작에 맡김
+    if (el.selectionStart !== el.selectionEnd) return;
     const cursor = el.selectionStart;
     if (cursor > 0 && displayValue[cursor - 1] === "-") {
       e.preventDefault();
@@ -58,7 +54,6 @@ export default function BankAccountNumberInput({
     }
   };
 
-  // 하이픈 포함/미포함 상관없이 붙여넣은 텍스트에서 숫자만 뽑아 재포맷한다.
   const handlePaste = (e) => {
     e.preventDefault();
     const pastedDigits = stripToDigits(e.clipboardData.getData("text"));

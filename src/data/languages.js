@@ -1,4 +1,3 @@
-// 번역 기능에서 사용하는 국가/언어/통화 목록
 export const languages = [
   { country: "대한민국", language: "한국어", languageCode: "ko", currency: "대한민국 원", currencyCode: "KRW" },
   { country: "미국", language: "영어", languageCode: "en", currency: "미국 달러", currencyCode: "USD" },

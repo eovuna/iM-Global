@@ -39,7 +39,6 @@ const menus = {
   ],
 };
 
-// 페이지 이동되는(클릭 가능한) 검정 텍스트: hover 시 왼쪽→오른쪽으로 밑줄이 슬라이드
 const UNDERLINE =
   "relative after:content-[''] after:absolute after:-bottom-[4px] after:left-0 after:h-[2px] after:w-0 after:bg-black after:transition-[width] after:duration-300 hover:after:w-full";
 

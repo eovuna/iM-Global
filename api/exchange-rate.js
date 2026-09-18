@@ -1,14 +1,8 @@
-// Vercel serverless function: GET /api/exchange-rate
-// src/exchangeAPI/eximExchangeRate.js의 Express 라우터와 동일한 로직을
-// Vercel 서버리스 함수 형태로 옮긴 것 — 프론트가 별도 백엔드 호스팅 없이
-// 배포된 사이트 자기 자신(same-origin)의 /api/exchange-rate를 호출하게 된다.
-// 배포 환경(Vercel 프로젝트 설정)에 EXIM_AUTH_KEY 환경변수가 반드시 설정돼 있어야 한다.
 import axios from "axios";
 
 const EXIM_BASE_URL = "https://oapi.koreaexim.go.kr/site/program/financial/exchangeJSON";
 const AUTH_KEY = process.env.EXIM_AUTH_KEY;
 
-// API cur_unit → 화면 표기 코드/한글명 (KRW는 기준통화라 제외)
 const CURRENCY_INFO = {
   USD: { displayCode: "USD", nameKo: "미국 USD" },
   EUR: { displayCode: "EUR", nameKo: "유럽 EUR" },
@@ -34,7 +28,6 @@ const CURRENCY_INFO = {
   THB: { displayCode: "THB", nameKo: "태국 THB" },
 };
 
-// 홈(PreLogin)에서만 보여줄 4개 통화
 const MAIN_CURRENCIES = ["USD", "EUR", "CNY", "JPY"];
 
 function formatDate(date) {

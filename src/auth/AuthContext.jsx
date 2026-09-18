@@ -11,7 +11,6 @@ export function AuthProvider({ children }) {
   const login = () => setIsLoggedIn(true);
   const logout = () => setIsLoggedIn(false);
 
-  // 로그인 상태에서 3분 동안 아무 활동이 없으면 자동 로그아웃 (그 외에는 로그아웃 버튼을 눌러야만 로그아웃됨)
   useEffect(() => {
     if (!isLoggedIn) return;
 

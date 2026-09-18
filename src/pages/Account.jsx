@@ -23,7 +23,6 @@ export default function Account() {
   const [endDate, setEndDate] = useState("2026-09-11");
 
   const activeAccount = myAccounts.find((a) => a.id === selectedAccount);
-  // 외화 계좌는 환율 변환 전이라 원화 합산에서는 제외 (원화 계좌끼리만 합산)
   const totalAssets = myAccounts.filter((a) => a.currency === "원").reduce((sum, a) => sum + a.amount, 0);
   const heldAccountTypes = accountTypeOrder.filter((type) => myAccounts.some((a) => a.type === type));
 
@@ -46,7 +45,6 @@ export default function Account() {
       monthAgo.setMonth(monthAgo.getMonth() - 1);
       return txDate >= monthAgo && txDate <= now;
     }
-    // 기간설정
     const start = startOfDay(new Date(startDate));
     const end = new Date(endDate);
     end.setHours(23, 59, 59, 999);
