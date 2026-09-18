@@ -13,11 +13,11 @@ export default function Header() {
   return (
     <div className="relative w-full bg-white" onMouseLeave={() => setOpenMenu(null)}>
       <div className="flex items-center justify-between box-border pl-[150px] pr-[130px] py-[40px]">
-        <div className="flex items-center gap-[clamp(24px,8vw,110px)]">
+        <div className="flex items-center gap-[110px]">
           <Link to="/" className="text-[50px] font-['Cal_Sans'] text-[#666] whitespace-nowrap">
             iM Global
           </Link>
-          <div className="flex items-center gap-[clamp(16px,6vw,90px)] text-[32px] font-medium whitespace-nowrap">
+          <div className="flex items-center gap-[90px] text-[32px] font-medium whitespace-nowrap">
             <span
               className="cursor-pointer text-black"
               onMouseEnter={() => setOpenMenu("finance")}
@@ -32,7 +32,7 @@ export default function Header() {
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-[clamp(12px,4vw,60px)]">
+        <div className="flex items-center gap-[60px]">
           <div className="flex items-center gap-[20px]">
             {searchOpen && (
               <input

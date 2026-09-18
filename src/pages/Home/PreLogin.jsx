@@ -215,7 +215,7 @@ export function ExchangeRateWidget() {
   const homeRates = mainCurrencies.map((code) => rates.find((r) => r.currencyCode === code)).filter(Boolean);
 
   return (
-    <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] px-[30px] py-[20px] flex flex-col gap-[17px] w-[clamp(280px,22vw,422px)] h-[300px] shrink-0">
+    <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] px-[30px] py-[20px] flex flex-col gap-[17px] w-[422px] h-[300px] shrink-0">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-[20px] text-[18px]">
           <span className="text-[#838383]">{fetchedAt ? formatFetchedAt(fetchedAt) : loading ? "불러오는 중..." : "-"}</span>
@@ -264,7 +264,7 @@ export default function PreLogin() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
-      <div className="max-w-[1920px] mx-auto px-[clamp(24px,6.77vw,130px)] pt-[30px] pb-[80px] flex flex-col gap-[41px]">
+      <div className="max-w-[1920px] mx-auto px-[130px] pt-[30px] pb-[80px] flex flex-col gap-[41px]">
         <div className="flex gap-[55px] items-start">
           <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] p-[55px] flex items-start justify-between w-[1168px]">
             <TranslateSection />
