@@ -47,14 +47,16 @@ export default function RemitCheck() {
 
         <div className="flex flex-col h-[689px] items-end justify-between w-[550px] shrink-0">
           <div className="flex-1 flex items-center justify-center w-full">
-            <video
-              src={dancingDdockdi}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-[400px] h-[400px] rounded-[23px] object-cover"
-            />
+            <div className="w-[319px] h-[319px] overflow-hidden rounded-[23px] -translate-y-[15px]">
+              <video
+                src={dancingDdockdi}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover scale-110"
+              />
+            </div>
           </div>
           <div className="flex gap-[40px] items-center">
             <button onClick={() => navigate("/remit/amount", { state: { country, recipient, purpose, amount, fee } })} className="bg-white border border-gray4 rounded-[23px] h-[70px] w-[180px] text-[26px] text-black">
