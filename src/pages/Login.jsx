@@ -23,7 +23,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-[1080px] bg-white">
       <Header />
       <div className="h-[730px] flex items-center justify-center gap-[231px]">
         <div className="w-[319px] h-[319px] overflow-hidden shrink-0">
