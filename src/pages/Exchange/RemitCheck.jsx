@@ -47,7 +47,7 @@ export default function RemitCheck() {
 
         <div className="flex flex-col h-[689px] items-end justify-between w-[550px] shrink-0">
           <div className="flex-1 flex items-center justify-center w-full">
-            <div className="w-[319px] h-[319px] overflow-hidden rounded-[23px] -translate-y-[15px]">
+            <div className="w-[280px] h-[280px] overflow-hidden rounded-[23px] -translate-y-[15px]">
               <video
                 src={dancingDdockdi}
                 autoPlay
