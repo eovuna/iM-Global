@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import PageLayout from "../../components/layout/PageLayout";
-import { remitHistory, remitFallbackRates } from "../../data/mockData";
+import { remitHistory } from "../../data/mockData";
 
 export default function RemitDone() {
   const location = useLocation();
@@ -12,9 +12,8 @@ export default function RemitDone() {
     if (!state) navigate("/remit");
   }, [state, navigate]);
 
-  const { country, recipient, amount, fee, completedAt } = state || {};
-  const rateToKrw = country ? remitFallbackRates[country.code] || 1 : 1;
-  const received = amount ? Math.round(amount / rateToKrw) : 0;
+  const { country, recipient, amount, fee, rateToKrw, completedAt } = state || {};
+  const received = amount ? Math.round(amount / (rateToKrw || 1)) : 0;
   const pad = (n) => String(n).padStart(2, "0");
   const completedDate = completedAt ? new Date(completedAt) : null;
   const timeStr = completedDate

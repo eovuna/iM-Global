@@ -102,9 +102,7 @@ export const recentRemitCountries = ["중국", "태국", "우즈베키스탄"];
 
 export const remitPurposes = ["용돈·생활비", "학비", "수입대금", "월급", "이민자금"];
 
-export const remitAmountFallbackRates = { VND: 0.052, NPR: 0.071 };
 export const fallbackUsdKrw = 1350;
-export const remitFallbackRates = { CNY: 0.0053, VND: 0.052, NPR: 0.071 };
 
 export const currentUser = {
   name: "Zheng yunxia",

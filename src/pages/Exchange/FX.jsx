@@ -39,9 +39,10 @@ export default function FX() {
       ? amount
       : Math.round((amount * (fromCcy === "KRW" ? 1 : rateFor(fromCcy))) / (toCcy === "KRW" ? 1 : rateFor(toCcy)));
 
-  const displayRates = ALLOWED_CURRENCY_ORDER.map((code) => rates.find((r) => r.currencyCode === code)).filter(
-    Boolean
-  );
+  const displayRates = [
+    ...ALLOWED_CURRENCY_ORDER.map((code) => rates.find((r) => r.currencyCode === code)).filter(Boolean),
+    ...rates.filter((r) => !ALLOWED_CURRENCY_ORDER.includes(r.currencyCode)),
+  ];
 
   const filteredHistory = remitHistory.filter((h) => tab === "전체" || h.status === tab);
 

@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import PageLayout from "../../components/layout/PageLayout";
 import PasswordModal from "../../components/PasswordModal";
-import { remitFallbackRates } from "../../data/mockData";
 import dancingDdockdi from "../../assets/character/dancing_ddockdi.mp4";
 
 export default function RemitCheck() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { country, recipient, purpose, amount, fee } = location.state || {};
+  const { country, recipient, purpose, amount, fee, rateToKrw } = location.state || {};
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
@@ -17,8 +16,7 @@ export default function RemitCheck() {
 
   if (!country || !recipient) return null;
 
-  const rateToKrw = remitFallbackRates[country.code] || 1;
-  const received = Math.round(amount / rateToKrw);
+  const received = Math.round(amount / (rateToKrw || 1));
 
   return (
     <PageLayout title="해외송금">
@@ -59,7 +57,7 @@ export default function RemitCheck() {
             </div>
           </div>
           <div className="flex gap-[40px] items-center">
-            <button onClick={() => navigate("/remit/amount", { state: { country, recipient, purpose, amount, fee } })} className="bg-white border border-gray4 rounded-[23px] h-[70px] w-[180px] text-[26px] text-black">
+            <button onClick={() => navigate("/remit/amount", { state: { country, recipient, purpose, amount, fee, rateToKrw } })} className="bg-white border border-gray4 rounded-[23px] h-[70px] w-[180px] text-[26px] text-black">
               이전
             </button>
             <button
@@ -79,7 +77,7 @@ export default function RemitCheck() {
           onCancel={() => setShowPassword(false)}
           onConfirm={() =>
             navigate("/remit/done", {
-              state: { country, recipient, amount, fee, completedAt: new Date().toISOString() },
+              state: { country, recipient, amount, fee, rateToKrw, completedAt: new Date().toISOString() },
             })
           }
         />

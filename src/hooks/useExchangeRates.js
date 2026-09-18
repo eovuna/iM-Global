@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { extraExchangeRates } from "../data/exchangeRate";
 
 export function useExchangeRates() {
   const [rates, setRates] = useState([]);
@@ -14,10 +15,11 @@ export function useExchangeRates() {
       const res = await fetch("/api/exchange-rate");
       const json = await res.json();
       if (!json.success) throw new Error(json.message || "환율 정보를 가져오지 못했습니다.");
-      setRates(json.data.filter((r) => r.available));
+      setRates([...json.data.filter((r) => r.available), ...extraExchangeRates]);
       setBaseDate(json.baseDate);
       setFetchedAt(new Date());
     } catch (err) {
+      setRates(extraExchangeRates);
       setError(err.message || "환율 정보를 가져오지 못했습니다.");
     } finally {
       setLoading(false);

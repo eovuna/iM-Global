@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import PageLayout from "../../components/layout/PageLayout";
-import { remitPurposes, remitAmountFallbackRates, fallbackUsdKrw } from "../../data/mockData";
+import { remitPurposes, fallbackUsdKrw } from "../../data/mockData";
 import { useExchangeRates } from "../../hooks/useExchangeRates";
 import { getRemitFee } from "../../data/RemitStandard";
 import dropdownDown from "../../assets/icon/dropdown_down.png";
@@ -24,8 +24,7 @@ export default function RemitAmount() {
 
   if (!country || !recipient) return null;
 
-  const liveRate = rates.find((r) => r.currencyCode === country.code)?.dealBaseRate;
-  const rateToKrw = liveRate || remitAmountFallbackRates[country.code] || null;
+  const rateToKrw = rates.find((r) => r.currencyCode === country.code)?.dealBaseRate || null;
   const received = rateToKrw ? Math.round(amount / rateToKrw) : null;
   const isUnder5M = amount < 5000000;
 
@@ -140,7 +139,7 @@ export default function RemitAmount() {
             </button>
             <button
               disabled={amount <= 0}
-              onClick={() => navigate("/remit/check", { state: { country, recipient, purpose, amount, fee } })}
+              onClick={() => navigate("/remit/check", { state: { country, recipient, purpose, amount, fee, rateToKrw } })}
               className={`rounded-[23px] h-[70px] w-[180px] text-[26px] text-white ${amount > 0 ? "bg-black" : "bg-[#d9d9d9]"}`}
             >
               다음
