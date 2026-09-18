@@ -1,9 +1,12 @@
+import { createPortal } from "react-dom";
 import { usePinVerification } from "../hooks/usePinVerification";
 
 export default function PasswordModal({ onCancel, onConfirm, confirmLabel = "이체하기" }) {
   const { value, status, setDigits } = usePinVerification(onConfirm);
 
-  return (
+  // 화면 전체를 덮는 오버레이라서, 뷰포트 스케일링 래퍼(transform 적용) 밖으로
+  // portal을 태워 실제 브라우저 뷰포트 기준으로 위치가 잡히게 한다.
+  return createPortal(
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] p-[100px] flex flex-col items-center w-[814px] h-[575px] box-border">
         <div className="flex flex-col items-center gap-[20px] mb-[50px]">
@@ -56,6 +59,7 @@ export default function PasswordModal({ onCancel, onConfirm, confirmLabel = "이
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
