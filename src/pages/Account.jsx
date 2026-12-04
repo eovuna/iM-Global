@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PageLayout from "../components/layout/PageLayout";
 import { accountTransactions, accountTypeOrder, myAccounts, accountHistoryPeriods } from "../data/mockData";
+import { extraExchangeRates } from "../data/exchangeRate";
+import { useExchangeRates } from "../hooks/useExchangeRates";
 
 function formatWon(n) {
   return `${n.toLocaleString()} 원`;
@@ -23,7 +25,11 @@ export default function Account() {
   const [endDate, setEndDate] = useState("2026-09-11");
 
   const activeAccount = myAccounts.find((a) => a.id === selectedAccount);
-  const totalAssets = myAccounts.filter((a) => a.currency === "원").reduce((sum, a) => sum + a.amount, 0);
+  const { rates } = useExchangeRates();
+  const currentRates = rates.length ? rates : extraExchangeRates;
+  const toWon = (a) =>
+    a.currency === "원" ? a.amount : a.amount * (currentRates.find((r) => r.currencyCode === a.currency)?.dealBaseRate ?? 0);
+  const totalAssets = Math.round(myAccounts.reduce((sum, a) => sum + toWon(a), 0));
   const heldAccountTypes = accountTypeOrder.filter((type) => myAccounts.some((a) => a.type === type));
 
   const accountsScrollable = myAccounts.length > 2;
@@ -78,7 +84,7 @@ export default function Account() {
             }`}
           >
             <p className="text-[16px] lg:text-[26px] text-black">내 계좌</p>
-            <div className="thin-scrollbar flex flex-col gap-[16px] lg:gap-[20px] max-h-[184px] lg:max-h-[230px] overflow-y-auto">
+            <div className="thin-scrollbar self-stretch lg:self-auto -mr-[24px] pr-[24px] lg:mr-0 lg:pr-0 flex flex-col gap-[16px] lg:gap-[20px] max-h-[184px] lg:max-h-[230px] overflow-y-auto">
               {myAccounts.map((a) => (
                 <div
                   key={a.id}
@@ -149,7 +155,7 @@ export default function Account() {
               )}
             </div>
 
-            <div className="thin-scrollbar flex flex-col lg:px-[20px] max-h-[312px] lg:max-h-[390px] overflow-y-auto">
+            <div className="thin-scrollbar self-stretch lg:self-auto -mr-[24px] pr-[24px] lg:mr-0 flex flex-col lg:px-[20px] max-h-[312px] lg:max-h-[390px] overflow-y-auto">
               {visibleTransactions.length === 0 ? (
                 <p className="text-[13px] lg:text-[20px] text-gray5 py-[12px] lg:py-[15px]">해당 기간의 거래내역이 없어요</p>
               ) : (

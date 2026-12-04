@@ -144,7 +144,7 @@ export default function FX() {
             {error ? (
               <p className="text-[12px] lg:text-[16px] text-[#b91f1f]">{error}</p>
             ) : (
-              <div className="thin-scrollbar flex flex-col gap-[16px] lg:gap-[20px] w-full max-h-[196px] lg:max-h-none lg:w-[500px] lg:flex-1 min-h-0 overflow-y-auto">
+              <div className="thin-scrollbar self-stretch lg:self-auto -mr-[24px] pr-[24px] lg:mr-0 lg:pr-0 flex flex-col gap-[16px] lg:gap-[20px] w-auto max-h-[196px] lg:max-h-none lg:w-[500px] lg:flex-1 min-h-0 overflow-y-auto">
                 {displayRates.map((r) => (
                   <div key={r.currencyCode} className="flex items-center gap-[8px] lg:gap-[30px] py-[4px] lg:py-[5px] shrink-0">
                     {flagMap[r.currencyCode] ? (
@@ -200,7 +200,7 @@ export default function FX() {
             </div>
           </div>
 
-          <div className="thin-scrollbar flex flex-col gap-[13px] lg:gap-[25px] w-full lg:w-[820px] flex-1 min-h-0 overflow-y-auto">
+          <div className="thin-scrollbar self-stretch lg:self-auto -mr-[24px] pr-[24px] lg:mr-0 lg:pr-0 flex flex-col gap-[13px] lg:gap-[25px] w-auto lg:w-[820px] flex-1 min-h-0 overflow-y-auto">
             {filteredHistory.length === 0 ? (
               <p className="text-[13px] lg:text-[20px] text-gray5 py-[12px] lg:py-[15px]">해당 조건의 송금내역이 없어요</p>
             ) : (

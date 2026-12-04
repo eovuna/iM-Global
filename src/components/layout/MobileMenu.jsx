@@ -45,7 +45,7 @@ export default function MobileMenu({ onClose }) {
       <nav
         aria-label="전체 메뉴"
         onClick={(e) => e.stopPropagation()}
-        className="absolute top-0 right-0 h-full w-fit bg-white overflow-y-auto py-[13px] pl-[24px] pr-[13px] text-black animate-[menuIn_0.2s_ease-out]"
+        className="absolute top-0 right-0 h-full w-[256px] bg-white overflow-y-auto py-[20px] pl-[24px] pr-[13px] text-black animate-[menuIn_0.2s_ease-out]"
       >
         <div className="flex justify-end">
           <button type="button" aria-label="메뉴 닫기" onClick={onClose} className="size-[35px] text-[22px]">

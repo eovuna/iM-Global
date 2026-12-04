@@ -94,7 +94,7 @@ export default function RemitBank() {
           </div>
           <div className="flex flex-col gap-[12px] lg:gap-[15px] w-full">
             <p className="text-[14px] lg:text-[24px] text-gray7">전체 국가</p>
-            <div className="thin-scrollbar flex flex-col gap-[6px] lg:gap-[8px] max-h-[133px] lg:max-h-[166px] overflow-y-auto">
+            <div className="thin-scrollbar self-stretch lg:self-auto -mr-[24px] pr-[24px] lg:mr-0 lg:pr-0 flex flex-col gap-[6px] lg:gap-[8px] max-h-[133px] lg:max-h-[166px] overflow-y-auto">
               {filteredCountries.map((c) => (
                 <button
                   key={c.code}

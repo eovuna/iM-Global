@@ -248,7 +248,7 @@ export default function StayChat() {
   return (
     <PageLayout title="체류 챗봇">
       <div className="flex flex-col lg:flex-row h-auto lg:h-[689px] lg:items-center lg:justify-center w-full lg:w-[1620px] lg:pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[18px] lg:rounded-[23px] h-[calc(100dvh-160px)] min-h-[384px] lg:min-h-0 lg:h-[689px] w-full lg:w-[1620px] box-border py-[19px] lg:py-[40px] px-[24px] lg:px-[50px] flex flex-col gap-[16px] lg:gap-[20px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[18px] lg:rounded-[23px] h-[calc(100dvh-174px)] min-h-[384px] lg:min-h-0 lg:h-[689px] w-full lg:w-[1620px] box-border py-[19px] lg:py-[40px] px-[24px] lg:px-[50px] flex flex-col gap-[16px] lg:gap-[20px]">
           <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-[6px] lg:gap-[16px] shrink-0">
             <p className="min-w-0 break-words text-[13px] lg:text-[22px] text-black">
               {visaKey ? `${subtype || visaKey} 비자 연장 안내 챗봇` : "체류기간 연장 안내 챗봇"}
@@ -268,12 +268,12 @@ export default function StayChat() {
           </div>
 
           {!visaKey ? (
-            <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-visible flex items-start lg:items-center justify-center">
+            <div className="-mr-[24px] pr-[24px] lg:mr-0 lg:pr-0 flex-1 min-h-0 overflow-y-auto lg:overflow-visible flex items-start lg:items-center justify-center">
               <VisaPicker onPick={start} />
             </div>
           ) : (
             <>
-              <div ref={scrollRef} className="thin-scrollbar flex-1 min-h-0 overflow-y-auto flex flex-col gap-[13px] lg:gap-[16px] lg:px-[10px]">
+              <div ref={scrollRef} className="thin-scrollbar -mr-[24px] pr-[24px] lg:mr-0 flex-1 min-h-0 overflow-y-auto flex flex-col gap-[13px] lg:gap-[16px] lg:px-[10px]">
                 {transcript.map((m, i) =>
                   m.type === "bot" ? <BotBubble key={i}>{m.text}</BotBubble> : <UserBubble key={i}>{m.text}</UserBubble>
                 )}

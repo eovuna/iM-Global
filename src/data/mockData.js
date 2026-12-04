@@ -6,7 +6,7 @@ export const accountTypeOrder = ["입출금", "예적금", "외환"];
 export const myAccounts = [
   { id: "savings", name: "iM뱅크 저축예금", no: "000-00-000000-0", amount: 100000, currency: "원", type: "예적금" },
   { id: "free", name: "자유적금", no: "000-00-000000-0", amount: 0, currency: "원", type: "예적금" },
-  { id: "fx", name: "외화보통예금", no: "000-00-000000-0", amount: 0, currency: "VND", type: "외환" },
+  { id: "fx", name: "외화보통예금", no: "000-00-000000-0", amount: 500, currency: "VND", type: "외환" },
 ].map((a) => ({ ...a, balance: `${a.amount.toLocaleString()} ${a.currency}` }));
 
 export const accountHistoryPeriods = ["오늘", "1주", "1개월", "기간설정"];

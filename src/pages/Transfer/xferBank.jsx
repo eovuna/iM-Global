@@ -123,7 +123,7 @@ export default function XferBank() {
             }`}
           >
             <p className="text-[16px] lg:text-[26px] text-black shrink-0">최근 보낸 계좌</p>
-            <div className="thin-scrollbar flex flex-col gap-[13px] lg:gap-[30px] w-full flex-1 min-h-0 overflow-y-auto">
+            <div className="thin-scrollbar self-stretch lg:self-auto -mr-[24px] pr-[24px] lg:mr-0 lg:pr-0 flex flex-col gap-[13px] lg:gap-[30px] w-auto lg:w-full flex-1 min-h-0 overflow-y-auto">
               {sortedRecent.map((it) => {
                 const idx = recentSent.indexOf(it);
                 return (
