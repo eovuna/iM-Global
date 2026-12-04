@@ -51,7 +51,7 @@ export default function Header() {
               onClick={() => setSearchOpen(!searchOpen)}
               className="w-[34px] lg:w-[43px] h-[34px] lg:h-[43px] flex items-center justify-center shrink-0"
             >
-              <img src={searchIcon} alt="search" className="w-[20px] lg:w-[31px] h-[20px] lg:h-[31px]" />
+              <img src={searchIcon} alt="search" className="w-[14px] lg:w-[31px] h-[14px] lg:h-[31px]" />
             </button>
           </div>
           {isLoggedIn ? (
@@ -74,11 +74,11 @@ export default function Header() {
             aria-label="메뉴 열기"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(true)}
-            className="flex lg:hidden flex-col items-center justify-center gap-[4px] size-[35px] shrink-0"
+            className="flex lg:hidden flex-col items-center justify-center gap-[3px] size-[35px] shrink-0"
           >
-            <span className="w-[18px] lg:w-[22px] h-[2px] bg-black" />
-            <span className="w-[18px] lg:w-[22px] h-[2px] bg-black" />
-            <span className="w-[18px] lg:w-[22px] h-[2px] bg-black" />
+            <span className="w-[14px] lg:w-[22px] h-[2px] bg-black" />
+            <span className="w-[14px] lg:w-[22px] h-[2px] bg-black" />
+            <span className="w-[14px] lg:w-[22px] h-[2px] bg-black" />
           </button>
         </div>
       </div>

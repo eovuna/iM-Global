@@ -66,7 +66,7 @@ export default function StayReg() {
                 className="border border-gray3 rounded-[6px] lg:rounded-[8px] h-[48px] lg:h-[60px] px-[20px] lg:px-[25px] flex items-center justify-between gap-[16px] lg:gap-[20px] w-full min-w-0 lg:w-[590px] text-[13px] lg:text-[22px] text-black"
               >
                 <span className="shrink-0">{visa}</span>
-                <img src={visaOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[15px] lg:size-[24px] shrink-0" />
+                <img src={visaOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[13px] lg:size-[24px] shrink-0" />
               </button>
               <button
                 onClick={() => setConfirmedVisa(visa)}
@@ -78,7 +78,7 @@ export default function StayReg() {
               {visaOpen && (
                 <div className="absolute top-[52px] lg:top-[65px] left-0 w-full lg:w-[590px] h-[min(358px,56vh)] lg:h-[448px] bg-white border-[0.8px] border-gray3 rounded-[6px] lg:rounded-[8px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] box-border z-10 flex flex-col gap-[13px] lg:gap-[37px]">
                   <div className="self-stretch border-b border-gray3 h-[48px] lg:h-[60px] px-[20px] lg:px-[30px] flex items-center gap-[16px] lg:gap-[20px] shrink-0">
-                    <img src={searchGray} alt="search" className="size-[15px] lg:size-[24px]" />
+                    <img src={searchGray} alt="search" className="size-[13px] lg:size-[24px]" />
                     <input
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
@@ -130,7 +130,7 @@ export default function StayReg() {
                                   <img
                                     src={expandedCodes[v.code] ? dropdownUp : dropdownDown}
                                     alt=""
-                                    className="pointer-events-none size-[13px] lg:size-[20px]"
+                                    className="pointer-events-none size-[12px] lg:size-[20px]"
                                   />
                                 </button>
                               )}

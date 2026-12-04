@@ -55,7 +55,7 @@ export default function RemitBank() {
           <div className="flex flex-col gap-[16px] lg:gap-[50px] w-full lg:w-[459px]">
             <p className="text-[16px] lg:text-[26px] text-black">어느 나라로 보내시나요?</p>
             <div className="border border-gray3 rounded-[6px] lg:rounded-[8px] py-[12px] lg:py-[15px] px-[20px] lg:px-[30px] flex items-center gap-[16px] lg:gap-[20px]">
-              <img src={searchGray} alt="search" className="size-[15px] lg:size-[24px]" />
+              <img src={searchGray} alt="search" className="size-[13px] lg:size-[24px]" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -84,7 +84,7 @@ export default function RemitBank() {
                     }`}
                   >
                     {flagMap[currencyCode] && (
-                      <img src={flagMap[currencyCode]} alt={name} className="size-[18px] lg:size-[28px] rounded-full" />
+                      <img src={flagMap[currencyCode]} alt={name} className="size-[12px] lg:size-[28px] rounded-full" />
                     )}{" "}
                     {name}
                   </button>
@@ -139,7 +139,7 @@ export default function RemitBank() {
                       className="w-full border border-gray3 rounded-[6px] lg:rounded-[8px] py-[16px] lg:py-[20px] px-[20px] lg:px-[30px] flex items-center justify-between text-[13px] lg:text-[20px] font-normal text-gray7 disabled:cursor-not-allowed"
                     >
                       <span>{recipient.bank || (country ? "은행 선택" : "국가를 먼저 선택하세요")}</span>
-                      <img src={bankOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[15px] lg:size-[24px]" />
+                      <img src={bankOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[13px] lg:size-[24px]" />
                     </button>
 
                     {bankOpen && (

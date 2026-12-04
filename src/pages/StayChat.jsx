@@ -82,7 +82,7 @@ function Accordion({ title, defaultOpen = false, children }) {
         className="w-full flex items-center justify-between gap-[13px] lg:gap-[16px] py-[14px] lg:py-[18px] px-[24px] lg:px-[40px] text-[13px] lg:text-[22px] font-medium text-black"
       >
         <span className="min-w-0 break-words text-left">{title}</span>
-        <img src={open ? dropdownUp : dropdownDown} alt="" className="size-[13px] lg:size-[20px] shrink-0" />
+        <img src={open ? dropdownUp : dropdownDown} alt="" className="size-[12px] lg:size-[20px] shrink-0" />
       </button>
       {open && <div className="pb-[18px] lg:pb-[22px] px-[24px] lg:px-[40px] flex flex-col gap-[10px] lg:gap-[12px] text-[12px] lg:text-[18px] text-black min-w-0">{children}</div>}
     </div>

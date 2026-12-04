@@ -27,7 +27,7 @@ function LangSelect({ value, onChange }) {
         className="w-full h-full bg-white border border-[#d9d9d9] rounded-[8px] lg:rounded-[10px] box-border flex items-center justify-between pl-[6px] pr-[4px] gap-[3px] lg:pt-[13px] lg:pb-[15px] lg:pl-[15px] lg:pr-[10px] lg:gap-[20px] text-[12px] lg:text-[20px] text-black whitespace-nowrap lg:whitespace-normal"
       >
         <div className="flex items-center gap-[4px] lg:gap-[18px] shrink-0">
-          <img src={LANG_FLAGS[value]} alt="" className="size-[16px] lg:size-[45.4px] rounded-full object-cover border-[0.5px] border-gray1" />
+          <img src={LANG_FLAGS[value]} alt="" className="size-[12px] lg:size-[45.4px] rounded-full object-cover border-[0.5px] border-gray1" />
           <span>{value}</span>
         </div>
         <img src={open ? dropdownUp : dropdownDown} alt="" className="size-[11px] lg:size-[24px] shrink-0" />
@@ -45,7 +45,7 @@ function LangSelect({ value, onChange }) {
               }}
               className="flex items-center gap-[6px] lg:gap-[18px] text-left text-[12px] lg:text-[20px] text-black shrink-0 whitespace-nowrap hover:font-medium hover:text-green3"
             >
-              <img src={LANG_FLAGS[l.language]} alt="" className="w-[19px] lg:w-[29px] h-[19px] lg:h-[29px] rounded-full object-cover border-[0.5px] border-gray1 shrink-0" />
+              <img src={LANG_FLAGS[l.language]} alt="" className="w-[12px] lg:w-[29px] h-[12px] lg:h-[29px] rounded-full object-cover border-[0.5px] border-gray1 shrink-0" />
               <span>{l.language}</span>
             </button>
           ))}
@@ -119,10 +119,10 @@ function TranslationPanel({ source, setSource, target, setTarget, inputText, set
 
   return (
     <div className="flex flex-col gap-[13px] lg:gap-[25px] w-full lg:w-[533px]">
-      <div className="flex gap-[4px] lg:gap-[18px] items-center justify-center w-full">
+      <div className="flex gap-[18px] items-center justify-center w-full">
         <LangSelect value={source} onChange={(e) => setSource(e.target.value)} />
-        <button onClick={swap} className="shrink-0 lg:shrink">
-          <img src={swapIcon} alt="swap" className="size-[22px] lg:size-[35px]" />
+        <button onClick={swap} className="shrink-0 lg:shrink p-[10px] -m-[10px] lg:p-0 lg:m-0">
+          <img src={swapIcon} alt="swap" className="size-[14px] lg:size-[35px]" />
         </button>
         <LangSelect value={target} onChange={(e) => setTarget(e.target.value)} />
       </div>
@@ -133,10 +133,10 @@ function TranslationPanel({ source, setSource, target, setTarget, inputText, set
           placeholder="번역할 내용 입력, 말하기"
           className="w-full h-full lg:h-[111px] bg-transparent outline-none resize-none font-normal text-[13px] lg:text-[20px] text-black placeholder:text-gray5"
         />
-        <img src={volume} alt="volume" className="absolute bottom-[12px] lg:bottom-[20px] right-[14px] lg:right-[46px] w-[16px] lg:w-[25px] h-[16px] lg:h-[25px]" />
+        <img src={volume} alt="volume" className="absolute bottom-[12px] lg:bottom-[20px] right-[14px] lg:right-[46px] w-[13px] lg:w-[25px] h-[13px] lg:h-[25px]" />
       </div>
       <div className="relative w-full h-[112px] lg:h-[215px] box-border rounded-[10px] lg:rounded-[13px] bg-[#f1f1f1] flex items-center pt-[16px] lg:pt-[20px] pb-[16px] lg:pb-[20px] pl-[20px] lg:pl-[30px] pr-[4px] lg:pr-[5px]">
-        <img src={volume} alt="volume" className="absolute bottom-[12px] lg:bottom-[20px] right-[14px] lg:right-[46px] w-[16px] lg:w-[25px] h-[16px] lg:h-[25px]" />
+        <img src={volume} alt="volume" className="absolute bottom-[12px] lg:bottom-[20px] right-[14px] lg:right-[46px] w-[13px] lg:w-[25px] h-[13px] lg:h-[25px]" />
       </div>
     </div>
   );
@@ -218,7 +218,7 @@ export function ExchangeRateWidget() {
               <img
                 src={flagMap[r.currencyCode]}
                 alt={r.currencyCode}
-                className="size-[26px] lg:size-[40px] rounded-full border-[0.5px] border-gray1"
+                className="size-[13px] lg:size-[40px] rounded-full border-[0.5px] border-gray1"
               />
               <div className="flex flex-1 lg:flex-none items-center ml-[10px] lg:ml-[29px]">
                 <div className="flex flex-1 lg:flex-none items-center lg:w-[169px]">
@@ -230,7 +230,7 @@ export function ExchangeRateWidget() {
                     r.dir === "up" ? "text-[#b91f1f]" : "text-[#1f4eb9]"
                   }`}
                 >
-                  <img src={r.dir === "up" ? exchangeUp : exchangeDown} alt={r.dir} className="size-[15px] lg:size-[24px]" />
+                  <img src={r.dir === "up" ? exchangeUp : exchangeDown} alt={r.dir} className="size-[12px] lg:size-[24px]" />
                   <span className="w-[40px] lg:w-[50px] text-right">{r.diff.toFixed(2)}</span>
                 </span>
               </div>

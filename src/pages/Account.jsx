@@ -80,15 +80,15 @@ export default function Account() {
 
           <div
             className={`bg-white border-[0.8px] border-gray4 rounded-[18px] lg:rounded-[23px] box-border py-[19px] lg:py-[40px] pl-[24px] lg:pl-[50px] flex flex-col justify-center gap-[16px] lg:gap-[40px] ${
-              accountsScrollable ? "pr-[24px] lg:pr-[5px]" : "pr-[24px] lg:pr-[50px]"
+              accountsScrollable ? "pr-0 lg:pr-[5px]" : "pr-[24px] lg:pr-[50px]"
             }`}
           >
             <p className="text-[16px] lg:text-[26px] text-black">내 계좌</p>
-            <div className="thin-scrollbar self-stretch lg:self-auto -mr-[24px] pr-[24px] lg:mr-0 lg:pr-0 flex flex-col gap-[16px] lg:gap-[20px] max-h-[184px] lg:max-h-[230px] overflow-y-auto">
+            <div className="thin-scrollbar self-stretch lg:self-auto flex flex-col gap-[16px] lg:gap-[20px] max-h-[184px] lg:max-h-[230px] overflow-y-auto">
               {myAccounts.map((a) => (
                 <div
                   key={a.id}
-                  className={`flex items-center justify-between shrink-0 rounded-[16px] lg:rounded-[20px] gap-[6px] lg:gap-0 px-[6px] lg:px-[22px] py-[13px] lg:py-[16px] transition ${
+                  className={`flex items-center justify-between shrink-0 rounded-[16px] lg:rounded-[20px] gap-[6px] lg:gap-0 pl-[6px] pr-[24px] lg:px-[22px] py-[13px] lg:py-[16px] transition ${
                     a.id === selectedAccount ? "bg-gray1" : ""
                   }`}
                 >

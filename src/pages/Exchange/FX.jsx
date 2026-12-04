@@ -146,15 +146,15 @@ export default function FX() {
             ) : (
               <div className="thin-scrollbar self-stretch lg:self-auto -mr-[24px] pr-[24px] lg:mr-0 lg:pr-0 flex flex-col gap-[16px] lg:gap-[20px] w-auto max-h-[196px] lg:max-h-none lg:w-[500px] lg:flex-1 min-h-0 overflow-y-auto">
                 {displayRates.map((r) => (
-                  <div key={r.currencyCode} className="flex items-center gap-[8px] lg:gap-[30px] py-[4px] lg:py-[5px] shrink-0">
+                  <div key={r.currencyCode} className="flex items-center gap-[8px] lg:gap-[30px] min-h-[37px] lg:min-h-0 py-[4px] lg:py-[5px] shrink-0">
                     {flagMap[r.currencyCode] ? (
                       <img
                         src={flagMap[r.currencyCode]}
                         alt={r.currencyCode}
-                        className="size-[29px] lg:size-[45px] rounded-full border-[0.5px] border-gray1 shrink-0"
+                        className="size-[13px] lg:size-[45px] rounded-full border-[0.5px] border-gray1 shrink-0"
                       />
                     ) : (
-                      <span className="size-[32px] lg:size-[40px] rounded-full bg-gray1 text-gray6 text-[10px] lg:text-[12px] font-medium flex items-center justify-center shrink-0">
+                      <span className="size-[13px] lg:size-[40px] rounded-full bg-gray1 text-gray6 text-[0px] lg:text-[12px] font-medium flex items-center justify-center shrink-0">
                         {r.currencyCode}
                       </span>
                     )}
@@ -162,7 +162,7 @@ export default function FX() {
                       <span className="text-[13px] lg:text-[20px] font-medium text-black flex-1 min-w-0 truncate mr-[5px] lg:flex-none lg:w-[130px] lg:shrink-0 lg:mr-[30px] lg:overflow-visible whitespace-nowrap">{r.currencyName}</span>
                       <span className="text-[13px] lg:text-[20px] text-black lg:w-[80px] text-right shrink-0 mr-[5px] lg:mr-[10px] whitespace-nowrap">{r.dealBaseRate}</span>
                       <span className={`flex items-center gap-[4px] lg:gap-[5px] text-[13px] lg:text-[20px] font-medium shrink-0 ml-auto ${r.dir === "up" ? "text-[#b91f1f]" : "text-[#1f4eb9]"}`}>
-                        <img src={r.dir === "up" ? exchangeUp : exchangeDown} alt={r.dir} className="size-[15px] lg:size-[24px]" />
+                        <img src={r.dir === "up" ? exchangeUp : exchangeDown} alt={r.dir} className="size-[13px] lg:size-[24px]" />
                         <span className="w-[36px] lg:w-[45px] text-right shrink-0">{r.diff.toFixed(2)}</span>
                       </span>
                     </div>

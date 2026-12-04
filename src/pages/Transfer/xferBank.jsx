@@ -80,7 +80,7 @@ export default function XferBank() {
                     className="border border-gray3 rounded-[6px] lg:rounded-[8px] h-[48px] lg:h-[75px] pl-[24px] pr-[24px] lg:pl-[35px] lg:pr-[50px] text-[13px] lg:text-[22px] text-black w-full flex items-center justify-between"
                   >
                     <span className={recipient.bank ? "" : "text-[#999b9f]"}>{recipient.bank || "은행 선택"}</span>
-                    <img src={bankOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[15px] lg:size-[24px]" />
+                    <img src={bankOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[13px] lg:size-[24px]" />
                   </button>
 
                   {bankOpen && (
@@ -132,8 +132,8 @@ export default function XferBank() {
                       <p className="text-[14px] lg:text-[24px] text-black">{it.name}</p>
                       <p className="text-[13px] lg:text-[20px] text-[#747474]">{it.bank} {it.no}</p>
                     </button>
-                    <button onClick={() => toggleFavorite(idx)} className="pr-[8px] lg:pr-[50px]">
-                      <img src={it.favorite ? starY : star} alt="favorite" className="size-[20px] lg:size-[32px]" />
+                    <button onClick={() => toggleFavorite(idx)} className="p-[10px] -my-[10px] lg:my-0 lg:p-0 lg:pr-[50px]">
+                      <img src={it.favorite ? starY : star} alt="favorite" className="size-[14px] lg:size-[32px]" />
                     </button>
                   </div>
                 );

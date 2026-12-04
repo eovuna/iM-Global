@@ -47,7 +47,7 @@ export default function RemitAmount() {
                   className="w-full border border-gray3 rounded-[6px] lg:rounded-[8px] h-[53px] lg:h-[66px] box-border px-[20px] lg:px-[30px] flex items-center justify-between gap-[16px] lg:gap-[20px] text-[13px] lg:text-[22px] text-black"
                 >
                   <span>{purpose}</span>
-                  <img src={purposeOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[15px] lg:size-[24px]" />
+                  <img src={purposeOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[13px] lg:size-[24px]" />
                 </button>
 
                 {purposeOpen && (
@@ -82,7 +82,7 @@ export default function RemitAmount() {
                 <span className="text-[13px] lg:text-[20px] text-black">KRW</span>
               </div>
             </div>
-            <img src={arrowDown} alt="↓" className="w-full lg:w-[458px] h-[15px] lg:h-[24px] object-contain mb-[19px] lg:mb-[35px]" />
+            <img src={arrowDown} alt="↓" className="w-full lg:w-[458px] h-[13px] lg:h-[24px] object-contain mb-[19px] lg:mb-[35px]" />
             <div className="flex flex-col gap-[12px] lg:gap-[15px] w-full lg:w-[458px]">
               <div className="flex items-center justify-between gap-[16px] lg:gap-[20px] text-[13px] lg:text-[20px] text-black">
                 <span className="w-[120px] lg:w-[150px]">적용환율</span>
