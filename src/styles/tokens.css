@@ -17,20 +17,6 @@ body {
   color: var(--color-black);
 }
 
-@media (max-width: 1023.98px) {
-  :root {
-    --mobile-scale: 0.8;
-  }
-  #root,
-  .mobile-scale {
-    zoom: var(--mobile-scale);
-  }
-  input:not([class~="text-[28px]"]),
-  textarea {
-    font-size: calc(16px / var(--mobile-scale)) !important;
-  }
-}
-
 .thin-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: var(--color-gray3) transparent;

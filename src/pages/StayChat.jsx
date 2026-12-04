@@ -34,18 +34,18 @@ function filterDocuments(docs, path, reemployment) {
 
 function DocumentCard({ doc }) {
   return (
-    <div className="border border-gray3 rounded-[10px] py-[14px] px-[20px] flex flex-col gap-[6px] min-w-0">
-      <p className="text-[16px] lg:text-[20px] font-medium text-black break-words">
+    <div className="border border-gray3 rounded-[8px] lg:rounded-[10px] py-[11px] lg:py-[14px] px-[24px] lg:px-[20px] flex flex-col gap-[5px] lg:gap-[6px] min-w-0">
+      <p className="text-[13px] lg:text-[20px] font-medium text-black break-words">
         {doc.name}
         {doc.downloadable_asset_ref && (
-          <span className="ml-[10px] inline-flex flex-wrap gap-[8px]">
+          <span className="ml-[8px] lg:ml-[10px] inline-flex flex-wrap gap-[6px] lg:gap-[8px]">
             {shared.application_form_asset.download_links.map((l) => (
               <a
                 key={l.url}
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[16px] font-normal text-green3 underline break-words"
+                className="text-[12px] lg:text-[16px] font-normal text-green3 underline break-words"
               >
                 {l.label} ↗
               </a>
@@ -54,21 +54,21 @@ function DocumentCard({ doc }) {
         )}
       </p>
       {doc.examples && (
-        <p className="text-[16px] text-gray6 break-words">예시: {doc.examples.join(", ")}</p>
+        <p className="text-[12px] lg:text-[16px] text-gray6 break-words">예시: {doc.examples.join(", ")}</p>
       )}
-      {doc.how_to_obtain && <p className="text-[15px] lg:text-[17px] text-gray7 break-words">{doc.how_to_obtain}</p>}
+      {doc.how_to_obtain && <p className="text-[12px] lg:text-[17px] text-gray7 break-words">{doc.how_to_obtain}</p>}
       {doc.obtain_by_example && (
-        <div className="flex flex-col gap-[4px]">
+        <div className="flex flex-col gap-[3px] lg:gap-[4px]">
           {Object.entries(doc.obtain_by_example).map(([example, howTo]) => (
-            <p key={example} className="text-[15px] text-gray7 break-words">
+            <p key={example} className="text-[12px] lg:text-[15px] text-gray7 break-words">
               <span className="font-medium text-black">{example}</span> — {howTo}
             </p>
           ))}
         </div>
       )}
-      {doc.note && <p className="text-[16px] text-gray6 break-words">{doc.note}</p>}
-      {doc.conditional && <p className="text-[16px] text-[#b91f1f] break-words">{doc.conditional}</p>}
-      {doc.validity && <p className="text-[15px] text-gray5 break-words">유효기간: {doc.validity}</p>}
+      {doc.note && <p className="text-[12px] lg:text-[16px] text-gray6 break-words">{doc.note}</p>}
+      {doc.conditional && <p className="text-[12px] lg:text-[16px] text-[#b91f1f] break-words">{doc.conditional}</p>}
+      {doc.validity && <p className="text-[12px] lg:text-[15px] text-gray5 break-words">유효기간: {doc.validity}</p>}
     </div>
   );
 }
@@ -76,22 +76,22 @@ function DocumentCard({ doc }) {
 function Accordion({ title, defaultOpen = false, children }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border border-gray3 rounded-[14px] overflow-hidden">
+    <div className="border border-gray3 rounded-[11px] lg:rounded-[14px] overflow-hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-[16px] py-[18px] px-[20px] lg:px-[40px] text-[16px] lg:text-[22px] font-medium text-black"
+        className="w-full flex items-center justify-between gap-[13px] lg:gap-[16px] py-[14px] lg:py-[18px] px-[24px] lg:px-[40px] text-[13px] lg:text-[22px] font-medium text-black"
       >
         <span className="min-w-0 break-words text-left">{title}</span>
-        <img src={open ? dropdownUp : dropdownDown} alt="" className="size-[20px] shrink-0" />
+        <img src={open ? dropdownUp : dropdownDown} alt="" className="size-[13px] lg:size-[20px] shrink-0" />
       </button>
-      {open && <div className="pb-[22px] px-[20px] lg:px-[40px] flex flex-col gap-[12px] text-[15px] lg:text-[18px] text-black min-w-0">{children}</div>}
+      {open && <div className="pb-[18px] lg:pb-[22px] px-[24px] lg:px-[40px] flex flex-col gap-[10px] lg:gap-[12px] text-[12px] lg:text-[18px] text-black min-w-0">{children}</div>}
     </div>
   );
 }
 
 function BotBubble({ children }) {
   return (
-    <div className="max-w-[720px] bg-gray1 rounded-[16px] rounded-tl-[4px] py-[16px] px-[22px] text-[16px] lg:text-[19px] text-black whitespace-pre-wrap break-words leading-relaxed">
+    <div className="max-w-[576px] lg:max-w-[720px] bg-gray1 rounded-[13px] lg:rounded-[16px] rounded-tl-[3px] lg:rounded-tl-[4px] py-[13px] lg:py-[16px] px-[18px] lg:px-[22px] text-[13px] lg:text-[19px] text-black whitespace-pre-wrap break-words leading-relaxed">
       {children}
     </div>
   );
@@ -99,7 +99,7 @@ function BotBubble({ children }) {
 
 function UserBubble({ children }) {
   return (
-    <div className="self-end max-w-[720px] bg-green3 text-white rounded-[16px] rounded-tr-[4px] py-[16px] px-[22px] text-[16px] lg:text-[19px] break-words">
+    <div className="self-end max-w-[576px] lg:max-w-[720px] bg-green3 text-white rounded-[13px] lg:rounded-[16px] rounded-tr-[3px] lg:rounded-tr-[4px] py-[13px] lg:py-[16px] px-[18px] lg:px-[22px] text-[13px] lg:text-[19px] break-words">
       {children}
     </div>
   );
@@ -107,27 +107,27 @@ function UserBubble({ children }) {
 
 function VisaPicker({ onPick }) {
   return (
-    <div className="w-full lg:w-[827px] mx-auto flex flex-col items-center gap-[16px] lg:gap-[30px] text-center">
-      <p className="text-[16px] lg:text-[22px] text-gray6">연장하실 체류자격을 선택해주세요.</p>
-      <div className="flex flex-col gap-[10px] w-full">
-        <p className="text-[16px] lg:text-[20px] text-gray6 text-left">D-2 (유학)</p>
-        <div className="flex flex-wrap gap-[10px]">
+    <div className="w-full lg:w-[827px] mx-auto flex flex-col items-center gap-[13px] lg:gap-[30px] text-center">
+      <p className="text-[13px] lg:text-[22px] text-gray6">연장하실 체류자격을 선택해주세요.</p>
+      <div className="flex flex-col gap-[8px] lg:gap-[10px] w-full">
+        <p className="text-[13px] lg:text-[20px] text-gray6 text-left">D-2 (유학)</p>
+        <div className="flex flex-wrap gap-[8px] lg:gap-[10px]">
           {visas["D-2"].subtype_catalog.map((s) => (
             <button
               key={s.code}
               onClick={() => onPick("D-2", s.code)}
-              className="border border-gray3 rounded-[10px] py-[12px] px-[18px] text-[15px] lg:text-[18px] text-black hover:border-green3 hover:text-green3"
+              className="border border-gray3 rounded-[8px] lg:rounded-[10px] py-[10px] lg:py-[12px] px-[14px] lg:px-[18px] text-[12px] lg:text-[18px] text-black hover:border-green3 hover:text-green3"
             >
               {s.code} · {s.label}
             </button>
           ))}
         </div>
       </div>
-      <div className="flex flex-col gap-[10px] w-full">
-        <p className="text-[16px] lg:text-[20px] text-gray6 text-left">E-9 (비전문취업)</p>
+      <div className="flex flex-col gap-[8px] lg:gap-[10px] w-full">
+        <p className="text-[13px] lg:text-[20px] text-gray6 text-left">E-9 (비전문취업)</p>
         <button
           onClick={() => onPick("E-9", null)}
-          className="border border-gray3 rounded-[10px] py-[12px] px-[18px] text-[15px] lg:text-[18px] text-black hover:border-green3 hover:text-green3 w-fit"
+          className="border border-gray3 rounded-[8px] lg:rounded-[10px] py-[10px] lg:py-[12px] px-[14px] lg:px-[18px] text-[12px] lg:text-[18px] text-black hover:border-green3 hover:text-green3 w-fit"
         >
           E-9 비자
         </button>
@@ -248,19 +248,19 @@ export default function StayChat() {
   return (
     <PageLayout title="체류 챗봇">
       <div className="flex flex-col lg:flex-row h-auto lg:h-[689px] lg:items-center lg:justify-center w-full lg:w-[1620px] lg:pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[calc(100dvh/var(--mobile-scale)-200px)] min-h-[480px] lg:min-h-0 lg:h-[689px] w-full lg:w-[1620px] box-border py-[24px] lg:py-[40px] px-[20px] lg:px-[50px] flex flex-col gap-[20px]">
-          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-[8px] lg:gap-[16px] shrink-0">
-            <p className="min-w-0 break-words text-[16px] lg:text-[22px] text-black">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[18px] lg:rounded-[23px] h-[calc(100dvh-160px)] min-h-[384px] lg:min-h-0 lg:h-[689px] w-full lg:w-[1620px] box-border py-[19px] lg:py-[40px] px-[24px] lg:px-[50px] flex flex-col gap-[16px] lg:gap-[20px]">
+          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-[6px] lg:gap-[16px] shrink-0">
+            <p className="min-w-0 break-words text-[13px] lg:text-[22px] text-black">
               {visaKey ? `${subtype || visaKey} 비자 연장 안내 챗봇` : "체류기간 연장 안내 챗봇"}
             </p>
             {visaKey && (
-              <div className="flex items-center gap-[15px] shrink-0">
+              <div className="flex items-center gap-[12px] lg:gap-[15px] shrink-0">
                 {history.length > 0 && currentNode?.type !== "summary" && (
-                  <button onClick={goBack} className="text-[15px] lg:text-[18px] text-gray6 hover:text-black">
+                  <button onClick={goBack} className="text-[12px] lg:text-[18px] text-gray6 hover:text-black">
                     ◀ 이전으로
                   </button>
                 )}
-                <button onClick={reset} className="text-[15px] lg:text-[18px] text-gray6 hover:text-black">
+                <button onClick={reset} className="text-[12px] lg:text-[18px] text-gray6 hover:text-black">
                   ↺ 처음부터 다시
                 </button>
               </div>
@@ -273,7 +273,7 @@ export default function StayChat() {
             </div>
           ) : (
             <>
-              <div ref={scrollRef} className="thin-scrollbar flex-1 min-h-0 overflow-y-auto flex flex-col gap-[16px] lg:px-[10px]">
+              <div ref={scrollRef} className="thin-scrollbar flex-1 min-h-0 overflow-y-auto flex flex-col gap-[13px] lg:gap-[16px] lg:px-[10px]">
                 {transcript.map((m, i) =>
                   m.type === "bot" ? <BotBubble key={i}>{m.text}</BotBubble> : <UserBubble key={i}>{m.text}</UserBubble>
                 )}
@@ -290,14 +290,14 @@ export default function StayChat() {
               </div>
 
               {currentNode && currentNode.type !== "summary" && (
-                <div className="shrink-0 border-t border-gray2 pt-[20px] flex flex-col gap-[10px]">
+                <div className="shrink-0 border-t border-gray2 pt-[16px] lg:pt-[20px] flex flex-col gap-[8px] lg:gap-[10px]">
                   {currentNode.type === "question" && currentNode.input_type === "buttons" && (
-                    <div className="flex flex-wrap gap-[10px]">
+                    <div className="flex flex-wrap gap-[8px] lg:gap-[10px]">
                       {currentNode.choices.map((c) => (
                         <button
                           key={c.label}
                           onClick={() => handleChoice(c)}
-                          className="border border-gray3 rounded-[10px] py-[12px] px-[20px] text-[15px] lg:text-[18px] text-black hover:border-green3 hover:text-green3"
+                          className="border border-gray3 rounded-[8px] lg:rounded-[10px] py-[10px] lg:py-[12px] px-[24px] lg:px-[20px] text-[12px] lg:text-[18px] text-black hover:border-green3 hover:text-green3"
                         >
                           {c.label}
                         </button>
@@ -315,7 +315,7 @@ export default function StayChat() {
                     currentNode.type === "fallback") && (
                     <button
                       onClick={handleContinue}
-                      className="self-end bg-green3 text-white rounded-[10px] py-[12px] px-[24px] text-[15px] lg:text-[18px]"
+                      className="self-end bg-green3 text-white rounded-[8px] lg:rounded-[10px] py-[10px] lg:py-[12px] px-[19px] lg:px-[24px] text-[12px] lg:text-[18px]"
                     >
                       다음
                     </button>
@@ -342,25 +342,25 @@ function DropdownInput({ node, answers, onSelect }) {
   };
 
   return (
-    <div className="flex items-center gap-[10px]">
+    <div className="flex items-center gap-[8px] lg:gap-[10px]">
       <div className="relative flex-1">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className="w-full flex items-center justify-between border border-gray3 rounded-[10px] h-[48px] px-[16px] text-[15px] lg:text-[18px] text-black"
+          className="w-full flex items-center justify-between border border-gray3 rounded-[8px] lg:rounded-[10px] h-[38px] lg:h-[48px] px-[20px] lg:px-[16px] text-[12px] lg:text-[18px] text-black"
         >
           <span className={`min-w-0 truncate ${value ? "text-black" : "text-gray5"}`}>{value || "선택해주세요"}</span>
-          <img src={open ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[18px] shrink-0" />
+          <img src={open ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[12px] lg:size-[18px] shrink-0" />
         </button>
 
         {open && (
-          <div className="thin-scrollbar absolute bottom-full left-0 mb-[8px] w-full max-h-[240px] overflow-y-auto bg-white border border-gray3 rounded-[10px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] z-10">
+          <div className="thin-scrollbar absolute bottom-full left-0 mb-[6px] lg:mb-[8px] w-full max-h-[192px] lg:max-h-[240px] overflow-y-auto bg-white border border-gray3 rounded-[8px] lg:rounded-[10px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] z-10">
             {options.map((o) => (
               <button
                 key={o}
                 type="button"
                 onClick={() => handlePick(o)}
-                className="w-full text-left py-[10px] px-[16px] text-[15px] lg:text-[18px] text-black break-words hover:bg-gray1 hover:text-green3"
+                className="w-full text-left py-[8px] lg:py-[10px] px-[20px] lg:px-[16px] text-[12px] lg:text-[18px] text-black break-words hover:bg-gray1 hover:text-green3"
               >
                 {o}
               </button>
@@ -371,7 +371,7 @@ function DropdownInput({ node, answers, onSelect }) {
       <button
         disabled={!value}
         onClick={() => value && onSelect(node.next, key, value)}
-        className={`shrink-0 rounded-[10px] py-[12px] px-[20px] text-[15px] lg:text-[18px] text-white ${value ? "bg-green3" : "bg-gray3"}`}
+        className={`shrink-0 rounded-[8px] lg:rounded-[10px] py-[10px] lg:py-[12px] px-[24px] lg:px-[20px] text-[12px] lg:text-[18px] text-white ${value ? "bg-green3" : "bg-gray3"}`}
       >
         확인
       </button>
@@ -383,7 +383,7 @@ function Summary({ visa, visaKey, subtype, answers }) {
   const office = answers.matched_office;
 
   return (
-    <div className="flex flex-col gap-[14px] mt-[10px]">
+    <div className="flex flex-col gap-[11px] lg:gap-[14px] mt-[8px] lg:mt-[10px]">
       <BotBubble>정리해드릴게요! 아래 항목을 눌러서 자세히 확인해보세요.</BotBubble>
 
       {visaKey === "D-2" &&
@@ -404,7 +404,7 @@ function Summary({ visa, visaKey, subtype, answers }) {
                   </p>
                 )}
                 {cycleRule?.example && <p className="text-gray7">{cycleRule.example}</p>}
-                <p className="text-[16px] text-gray6">{visa.summary_categories.cat_cycle_and_cap.hard_cap_note}</p>
+                <p className="text-[12px] lg:text-[16px] text-gray6">{visa.summary_categories.cat_cycle_and_cap.hard_cap_note}</p>
               </Accordion>
               <Accordion title={visa.summary_categories.cat_documents.title}>
                 {visa.required_documents.map((d) => (
@@ -481,8 +481,8 @@ function ProcessAccordion({ title }) {
       {shared.process_overview.steps.map((s) => (
         <p key={s} className="break-words">{s}</p>
       ))}
-      <p className="text-[16px] text-gray6 whitespace-pre-wrap break-words">{shared.online_application.caveat}</p>
-      <p className="text-[16px] text-[#b91f1f] break-words">{shared.process_overview.penalty_note}</p>
+      <p className="text-[12px] lg:text-[16px] text-gray6 whitespace-pre-wrap break-words">{shared.online_application.caveat}</p>
+      <p className="text-[12px] lg:text-[16px] text-[#b91f1f] break-words">{shared.process_overview.penalty_note}</p>
     </Accordion>
   );
 }

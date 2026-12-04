@@ -9,7 +9,7 @@ export default function MegaMenu({ openMenu, onClose }) {
   const columns = menus[openMenu];
 
   return (
-    <div className="hidden lg:block absolute top-full left-0 w-full border-t border-[#f1f1f1] z-20">
+    <div className="hidden lg:block absolute top-full left-0 w-full z-20">
       <style>{`
         @keyframes lineIn {
           from { opacity: 0; transform: translateY(-8px); }
