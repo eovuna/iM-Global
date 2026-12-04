@@ -50,23 +50,23 @@ export default function RemitBank() {
 
   return (
     <PageLayout title="해외송금">
-      <div className="flex h-[689px] items-center gap-[70px] w-[1620px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[600px] box-border py-[80px] px-[70px] flex flex-col gap-[40px]">
-          <div className="flex flex-col gap-[50px] w-[459px]">
-            <p className="text-[26px] text-black">어느 나라로 보내시나요?</p>
-            <div className="border border-gray3 rounded-[8px] py-[15px] px-[30px] flex items-center gap-[20px]">
+      <div className="flex flex-col lg:flex-row h-auto lg:h-[689px] lg:items-center gap-[20px] lg:gap-[70px] w-full lg:w-[1620px] lg:pl-[40px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[689px] w-full lg:w-[600px] box-border py-[24px] lg:py-[80px] px-[20px] lg:px-[70px] flex flex-col gap-[20px] lg:gap-[40px]">
+          <div className="flex flex-col gap-[20px] lg:gap-[50px] w-full lg:w-[459px]">
+            <p className="text-[20px] lg:text-[26px] text-black">어느 나라로 보내시나요?</p>
+            <div className="border border-gray3 rounded-[8px] py-[15px] px-[16px] lg:px-[30px] flex items-center gap-[20px]">
               <img src={searchGray} alt="search" className="size-[24px]" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="국가 또는 통화 검색"
-                className="outline-none flex-1 text-[22px] text-gray7 placeholder:text-gray7"
+                className="outline-none flex-1 min-w-0 text-[16px] lg:text-[22px] text-gray7 placeholder:text-gray7"
               />
             </div>
           </div>
           <div className="flex flex-col gap-[15px] w-full">
-            <p className="text-[24px] text-gray7">최근 이용 국가</p>
-            <div className="flex gap-[15px]">
+            <p className="text-[17px] lg:text-[24px] text-gray7">최근 이용 국가</p>
+            <div className="flex flex-wrap lg:flex-nowrap gap-[10px] lg:gap-[15px]">
               {recentRemitCountries.map((name) => {
                 const c = remitCountries.find((rc) => rc.name === name);
                 const currencyCode = COUNTRY_CURRENCY[name] || c?.code;
@@ -79,7 +79,7 @@ export default function RemitBank() {
                         setBankOpen(false);
                       }
                     }}
-                    className={`border border-gray3 rounded-[50px] px-[18px] py-[10px] text-[18px] text-black flex items-center gap-[12px] ${
+                    className={`border border-gray3 rounded-[50px] px-[18px] py-[10px] text-[15px] lg:text-[18px] text-black flex items-center gap-[12px] ${
                       country?.name === name ? "bg-gray1" : ""
                     }`}
                   >
@@ -93,7 +93,7 @@ export default function RemitBank() {
             </div>
           </div>
           <div className="flex flex-col gap-[15px] w-full">
-            <p className="text-[24px] text-gray7">전체 국가</p>
+            <p className="text-[17px] lg:text-[24px] text-gray7">전체 국가</p>
             <div className="thin-scrollbar flex flex-col gap-[8px] max-h-[166px] overflow-y-auto">
               {filteredCountries.map((c) => (
                 <button
@@ -102,7 +102,7 @@ export default function RemitBank() {
                     setCountry(c);
                     setBankOpen(false);
                   }}
-                  className={`w-[calc(100%-40px)] h-[50px] rounded-[20px] border-b border-gray1 box-border px-[15px] mx-[20px] flex items-center justify-between text-left text-[22px] text-black shrink-0 ${
+                  className={`w-full lg:w-[calc(100%-40px)] h-[50px] rounded-[20px] border-b border-gray1 box-border px-[15px] lg:mx-[20px] flex items-center justify-between text-left text-[16px] lg:text-[22px] text-black shrink-0 ${
                     country?.code === c.code ? "font-medium bg-gray1" : ""
                   }`}
                 >
@@ -113,37 +113,37 @@ export default function RemitBank() {
           </div>
         </div>
 
-        <div className="flex flex-col h-[689px] items-end justify-between w-[950px]">
-          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[590px] w-[950px] box-border py-[80px] px-[70px] flex flex-col gap-[40px]">
-            <p className="text-[26px] text-black">누구에게 보내시나요?</p>
+        <div className="flex flex-col h-auto lg:h-[689px] gap-[20px] lg:gap-0 lg:items-end lg:justify-between w-full lg:w-[950px]">
+          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[590px] w-full lg:w-[950px] box-border py-[24px] lg:py-[80px] px-[20px] lg:px-[70px] flex flex-col gap-[20px] lg:gap-[40px]">
+            <p className="text-[20px] lg:text-[26px] text-black">누구에게 보내시나요?</p>
             <div className="flex flex-col gap-[18px] w-full">
               <div className="flex flex-col gap-[13px] w-full">
-                <p className="text-[22px] font-normal text-black">수취인 이름(현지 표기)</p>
+                <p className="text-[16px] lg:text-[22px] font-normal text-black">수취인 이름(현지 표기)</p>
                 <input
                   value={recipient.name}
                   onChange={(e) =>
                     setRecipient({ ...recipient, name: e.target.value.replace(/[^a-zA-Z\s]/g, "") })
                   }
                   placeholder="여권 영문명"
-                  className="border border-gray3 rounded-[8px] py-[20px] px-[30px] w-full text-[20px] font-normal text-black placeholder:text-gray7 outline-none"
+                  className="border border-gray3 rounded-[8px] py-[20px] px-[16px] lg:px-[30px] w-full text-[16px] lg:text-[20px] font-normal text-black placeholder:text-gray7 outline-none"
                 />
               </div>
-              <div className="flex items-center gap-[40px] w-full">
-                <div className="flex flex-col gap-[13px] w-[506px] shrink-0">
-                  <p className="text-[22px] font-normal text-black">은행명</p>
+              <div className="flex flex-col lg:flex-row lg:items-center gap-[18px] lg:gap-[40px] w-full">
+                <div className="flex flex-col gap-[13px] w-full lg:w-[506px] shrink-0">
+                  <p className="text-[16px] lg:text-[22px] font-normal text-black">은행명</p>
                   <div className="relative w-full">
                     <button
                       type="button"
                       disabled={!country}
                       onClick={() => setBankOpen(!bankOpen)}
-                      className="w-full border border-gray3 rounded-[8px] py-[20px] px-[30px] flex items-center justify-between text-[20px] font-normal text-gray7 disabled:cursor-not-allowed"
+                      className="w-full border border-gray3 rounded-[8px] py-[20px] px-[16px] lg:px-[30px] flex items-center justify-between text-[16px] lg:text-[20px] font-normal text-gray7 disabled:cursor-not-allowed"
                     >
                       <span>{recipient.bank || (country ? "은행 선택" : "국가를 먼저 선택하세요")}</span>
                       <img src={bankOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[24px]" />
                     </button>
 
                     {bankOpen && (
-                      <div className="thin-scrollbar absolute top-[calc(100%+10px)] left-0 w-full max-h-[280px] bg-white border border-gray3 rounded-[8px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] box-border overflow-y-auto overflow-x-hidden pt-[20px] pb-[20px] pl-[30px] pr-[10px] flex flex-col gap-[10px] z-10">
+                      <div className="thin-scrollbar absolute top-[calc(100%+10px)] left-0 w-full max-h-[280px] bg-white border border-gray3 rounded-[8px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] box-border overflow-y-auto overflow-x-hidden pt-[20px] pb-[20px] pl-[16px] lg:pl-[30px] pr-[10px] flex flex-col gap-[10px] z-10">
                         {availableBanks.map((b) => (
                           <button
                             key={b.name}
@@ -152,7 +152,7 @@ export default function RemitBank() {
                               handleBankChange(b.name);
                               setBankOpen(false);
                             }}
-                            className="text-left text-[20px] text-black shrink-0 whitespace-nowrap -mx-[10px] px-[10px] hover:font-medium hover:text-green3"
+                            className="text-left text-[16px] lg:text-[20px] text-black shrink-0 whitespace-nowrap -mx-[10px] px-[10px] hover:font-medium hover:text-green3"
                           >
                             {b.name}
                           </button>
@@ -161,41 +161,41 @@ export default function RemitBank() {
                     )}
                   </div>
                 </div>
-                <div className="flex flex-col gap-[13px] w-[250px] shrink-0">
-                  <p className="text-[21px] font-normal text-black">SWIFT 코드</p>
+                <div className="flex flex-col gap-[13px] w-full lg:w-[250px] shrink-0">
+                  <p className="text-[16px] lg:text-[21px] font-normal text-black">SWIFT 코드</p>
                   <input
                     value={recipient.swift}
                     readOnly
                     placeholder="은행 선택 시 자동 입력"
-                    className="border border-gray3 rounded-[8px] py-[20px] px-[30px] w-full text-[20px] font-normal text-gray7 outline-none"
+                    className="border border-gray3 rounded-[8px] py-[20px] px-[16px] lg:px-[30px] w-full text-[16px] lg:text-[20px] font-normal text-gray7 outline-none"
                   />
                 </div>
               </div>
               <div className="flex flex-col gap-[13px] w-full">
-                <p className="text-[22px] font-normal text-black">계좌번호</p>
+                <p className="text-[16px] lg:text-[22px] font-normal text-black">계좌번호</p>
                 <input
                   value={recipient.accountNo}
                   onChange={(e) =>
                     setRecipient({ ...recipient, accountNo: e.target.value.replace(/\D/g, "") })
                   }
                   inputMode="numeric"
-                  className="border border-gray3 rounded-[8px] py-[20px] px-[30px] w-full text-[20px] font-normal text-gray7 outline-none"
+                  className="border border-gray3 rounded-[8px] py-[20px] px-[16px] lg:px-[30px] w-full text-[16px] lg:text-[20px] font-normal text-gray7 outline-none"
                 />
               </div>
             </div>
           </div>
 
-          <div className="flex gap-[40px] items-center">
+          <div className="flex w-full gap-[12px] lg:w-auto lg:gap-[40px] items-center">
             <button
               onClick={() => navigate("/remit")}
-              className="bg-white border border-gray4 rounded-[23px] h-[70px] w-[180px] text-[26px] text-black"
+              className="bg-white border border-gray4 rounded-[23px] w-full h-[56px] lg:h-[70px] lg:w-[180px] text-[20px] lg:text-[26px] text-black"
             >
               취소
             </button>
             <button
               disabled={!canProceed}
               onClick={() => navigate("/remit/amount", { state: { country, recipient } })}
-              className={`rounded-[23px] h-[70px] w-[180px] text-[26px] text-white ${canProceed ? "bg-black" : "bg-[#d9d9d9]"}`}
+              className={`rounded-[23px] w-full h-[56px] lg:h-[70px] lg:w-[180px] text-[20px] lg:text-[26px] text-white ${canProceed ? "bg-black" : "bg-[#d9d9d9]"}`}
             >
               다음
             </button>

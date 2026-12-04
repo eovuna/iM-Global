@@ -29,17 +29,17 @@ export default function XferDone() {
 
   return (
     <PageLayout title="이체">
-      <div className="flex h-[689px] items-center w-[1620px] pl-[40px]">
-        <div className="flex flex-col h-[689px] justify-between w-[1620px]">
-          <div className="w-full bg-white border-[0.8px] border-[#bdbdbd] rounded-[23px] box-border flex items-center justify-between gap-[20px] py-[80px] pl-[250px] pr-[200px] text-center text-[26px] text-black">
+      <div className="flex flex-col lg:flex-row h-auto lg:h-[689px] lg:items-center w-full lg:w-[1620px] lg:pl-[40px]">
+        <div className="flex flex-col gap-[20px] w-full lg:gap-0 lg:h-[689px] lg:justify-between lg:w-[1620px]">
+          <div className="w-full bg-white border-[0.8px] border-[#bdbdbd] rounded-[23px] box-border flex flex-col lg:flex-row items-center lg:justify-between gap-[30px] lg:gap-[20px] py-[40px] px-[20px] lg:py-[80px] lg:pl-[250px] lg:pr-[200px] text-center text-[20px] lg:text-[26px] text-black">
             <div className="flex flex-col items-center w-[229px]">
-              <div className="size-[100px] rounded-full bg-[#dff7f3] flex items-center justify-center text-[40px] text-[#00a08a] mb-[40px]">
+              <div className="size-[72px] lg:size-[100px] rounded-full bg-[#dff7f3] flex items-center justify-center text-[26px] lg:text-[40px] text-[#00a08a] mb-[24px] lg:mb-[40px]">
                 ✓
               </div>
               <div className="self-stretch mb-[15px]">이체가 완료됐어요</div>
-              <div className="w-fit whitespace-nowrap text-[24px] text-[#747474] text-left">{timeStr}</div>
+              <div className="w-fit whitespace-nowrap text-[17px] lg:text-[24px] text-[#747474] text-left">{timeStr}</div>
             </div>
-            <div className="flex flex-col items-start gap-[10px] w-[530px] h-[410px] text-left text-[24px]">
+            <div className="flex flex-col items-start gap-[10px] w-full lg:w-[530px] h-auto lg:h-[410px] text-left text-[17px] lg:text-[24px]">
               {[
                 ["받는 분", recipient.name],
                 ["받는계좌", `${recipient.bank} ${formattedAccountNo}`],
@@ -51,20 +51,20 @@ export default function XferDone() {
               ].map(([k, v]) => (
                 <div
                   key={k}
-                  className="self-stretch h-[50px] border-b border-[#e2e2e2] box-border flex items-center justify-between gap-[20px]"
+                  className="self-stretch min-h-[50px] lg:h-[50px] border-b border-[#e2e2e2] box-border flex items-center justify-between gap-[20px]"
                 >
-                  <div>{k}</div>
-                  <div>{v}</div>
+                  <div className="shrink-0">{k}</div>
+                  <div className="text-right">{v}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="flex gap-[40px] items-center self-end">
-            <button onClick={() => navigate("/transfer")} className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[70px] w-[180px] text-[26px] text-black">
+          <div className="flex w-full gap-[12px] lg:w-auto lg:gap-[40px] items-center self-end">
+            <button onClick={() => navigate("/transfer")} className="bg-white border-[0.8px] border-gray4 rounded-[23px] w-full h-[56px] lg:h-[70px] lg:w-[180px] text-[20px] lg:text-[26px] text-black">
               계속 이체
             </button>
-            <button onClick={() => navigate("/account")} className="bg-black text-white rounded-[23px] h-[70px] w-[180px] text-[26px]">
+            <button onClick={() => navigate("/account")} className="bg-black text-white rounded-[23px] w-full h-[56px] lg:h-[70px] lg:w-[180px] text-[20px] lg:text-[26px]">
               확인
             </button>
           </div>

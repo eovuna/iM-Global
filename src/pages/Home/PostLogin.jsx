@@ -25,11 +25,11 @@ function UserInfoCard() {
   const expiryDate = period ? addPeriod(currentUser.issueDate, period) : null;
 
   return (
-    <div className="bg-white border-[0.8px] border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] py-[30px] px-[30px] w-[422px] flex flex-col gap-[25px] text-[24px] text-black">
+    <div className="bg-white border-[0.8px] border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] py-[30px] px-[16px] lg:px-[30px] w-full lg:w-[422px] flex flex-col gap-[16px] lg:gap-[25px] text-[17px] lg:text-[24px] text-black">
       <div className="flex items-center justify-between gap-[20px]">
         <div className="flex items-center gap-[15px]">
-          <div className="w-[70px] h-[70px] rounded-full bg-white border-[0.5px] border-gray1 flex items-center justify-center shrink-0">
-            <img src={ddockdi3d} alt="" className="w-[56px] h-[56px] object-contain" />
+          <div className="size-[56px] lg:size-[70px] rounded-full bg-white border-[0.5px] border-gray1 flex items-center justify-center shrink-0">
+            <img src={ddockdi3d} alt="" className="size-[44px] lg:size-[56px] object-contain" />
           </div>
           <div className="flex items-center">
             <span className="font-semibold">{displayName}</span>
@@ -44,7 +44,7 @@ function UserInfoCard() {
           <img src={arrowRightGreen} alt="" className="size-[20px]" />
         </Link>
       </div>
-      <div className="w-full flex items-center justify-between gap-[15px] text-[14px]">
+      <div className="w-full flex flex-wrap lg:flex-nowrap items-center justify-between gap-[10px] lg:gap-[15px] text-[14px]">
         <div className="flex items-center p-[2px] gap-[4px]">
           <img src={flagSrc} alt="" className="w-[28.2px] h-[28.2px] rounded-full object-cover" />
           <span className="font-normal shrink-0">{currentUser.country}</span>
@@ -68,9 +68,9 @@ function MyAccountCard() {
   const [amountVisible, setAmountVisible] = useState(true);
 
   return (
-    <div className="w-[422px] bg-white border-[0.8px] border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] box-border pt-[30px] pb-[35px] px-[30px] flex flex-col items-center gap-[20px] text-[20px] text-black">
-      <div className="flex items-start justify-center gap-[8px]">
-        <div className="w-[210px] flex flex-col items-start justify-center gap-[10px]">
+    <div className="w-full lg:w-[422px] bg-white border-[0.8px] border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] box-border pt-[30px] pb-[35px] px-[16px] lg:px-[30px] flex flex-col items-center gap-[20px] text-[16px] lg:text-[20px] text-black">
+      <div className="flex items-start justify-between self-stretch lg:self-auto lg:justify-center gap-[8px]">
+        <div className="lg:w-[210px] flex flex-col items-start justify-center gap-[10px]">
           <span className="w-[68px] h-[32px] font-medium flex items-center justify-center shrink-0">내 계좌</span>
           <span className="text-[15px]">000-00-000000-0</span>
         </div>
@@ -83,7 +83,7 @@ function MyAccountCard() {
           />
         </div>
       </div>
-      <span className="w-[248px] h-[66px] text-[26px] font-medium flex items-center justify-center shrink-0">
+      <span className="w-[248px] h-[66px] text-[20px] lg:text-[26px] font-medium flex items-center justify-center shrink-0">
         {amountVisible ? "500,000 won" : ""}
       </span>
       <div className="self-stretch flex items-center justify-between px-[15px] gap-[20px] text-[16px] text-[#00a08a]">
@@ -115,14 +115,14 @@ function AccountSummaryCard() {
 
 export default function PostLogin() {
   return (
-    <div className="min-h-[1080px] bg-white">
+    <div className="min-h-screen lg:min-h-[1080px] bg-white">
       <Header />
-      <div className="max-w-[1920px] mx-auto pt-[30px] pb-[80px] px-[130px] flex gap-[55px] items-stretch">
+      <div className="flex flex-col-reverse gap-[20px] px-[16px] pt-[20px] pb-[40px] lg:max-w-[1920px] lg:mx-auto lg:pt-[30px] lg:pb-[80px] lg:px-[130px] lg:flex-row lg:gap-[55px] lg:items-stretch">
         <div className="flex flex-col">
-          <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] p-[55px] flex items-start justify-between w-[1168px]">
+          <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] p-[20px] flex flex-col gap-[30px] lg:p-[55px] lg:flex-row lg:gap-0 lg:items-start justify-between w-full lg:w-[1168px]">
             <TranslateSection />
           </div>
-          <div className="mt-auto pt-[41px]">
+          <div className="mt-auto pt-[24px] lg:pt-[41px]">
             <Footer />
           </div>
         </div>

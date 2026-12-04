@@ -54,16 +54,16 @@ export default function FX() {
 
   return (
     <PageLayout title="외환">
-      <div className="flex gap-[70px] items-start w-[1620px] h-[689px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[620px] shrink-0 box-border py-[80px] pl-[70px] pr-[40px] flex flex-col">
-          <div className="flex flex-col w-[459px] mb-[60px]">
-            <p className="text-[26px] text-black mb-[40px]">환율</p>
-            <div className="flex items-center gap-[18px]">
-              <div className="relative border border-gray3 rounded-[8px] h-[57px] flex-1 min-w-0 box-border p-[10px] flex items-center gap-[10px] text-right text-[22px] text-black">
+      <div className="flex flex-col lg:flex-row gap-[20px] lg:gap-[70px] lg:items-start w-full lg:w-[1620px] h-auto lg:h-[689px] lg:pl-[40px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[689px] w-full lg:w-[620px] shrink-0 box-border py-[24px] lg:py-[80px] pl-[20px] lg:pl-[70px] pr-[20px] lg:pr-[40px] flex flex-col">
+          <div className="flex flex-col w-full lg:w-[459px] mb-[24px] lg:mb-[60px]">
+            <p className="text-[20px] lg:text-[26px] text-black mb-[24px] lg:mb-[40px]">환율</p>
+            <div className="flex flex-col lg:flex-row items-center gap-[12px] lg:gap-[18px]">
+              <div className="relative border border-gray3 rounded-[8px] h-[57px] w-full lg:w-auto lg:flex-1 min-w-0 box-border p-[10px] flex items-center gap-[10px] text-right text-[16px] lg:text-[22px] text-black">
                 <input
                   value={amount.toLocaleString()}
                   onChange={(e) => setAmount(Number(e.target.value.replace(/\D/g, "")) || 0)}
-                  className="outline-none h-[27px] flex-1 min-w-0 text-[20px] text-black text-right"
+                  className="outline-none h-[27px] flex-1 min-w-0 text-[16px] lg:text-[20px] text-black text-right"
                 />
                 <button
                   type="button"
@@ -71,7 +71,7 @@ export default function FX() {
                     setFromOpen(!fromOpen);
                     setToOpen(false);
                   }}
-                  className="shrink-0 flex items-center gap-[8px] text-[18px] text-black"
+                  className="shrink-0 flex items-center gap-[8px] text-[15px] lg:text-[18px] text-black"
                 >
                   <span className="w-[36px] text-center shrink-0">{fromCcy}</span>
                   <img src={fromOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[19px] mr-[10px]" />
@@ -87,7 +87,7 @@ export default function FX() {
                           setFromCcy(l.currencyCode);
                           setFromOpen(false);
                         }}
-                        className="text-center text-[18px] text-black shrink-0 whitespace-nowrap hover:font-medium hover:text-green3"
+                        className="text-center text-[15px] lg:text-[18px] text-black shrink-0 whitespace-nowrap hover:font-medium hover:text-green3"
                       >
                         {l.country} {l.currencyCode}
                       </button>
@@ -95,9 +95,9 @@ export default function FX() {
                   </div>
                 )}
               </div>
-              <img src={arrowRight} alt="→" className="size-[16px] shrink-0" />
-              <div className="relative border border-gray3 rounded-[8px] h-[57px] flex-1 min-w-0 box-border p-[10px] flex items-center gap-[10px] text-right text-[22px] text-black">
-                <span className="h-[27px] flex-1 min-w-0 flex items-center justify-end text-[20px] text-black text-right">
+              <img src={arrowRight} alt="→" className="size-[16px] shrink-0 rotate-90 lg:rotate-0" />
+              <div className="relative border border-gray3 rounded-[8px] h-[57px] w-full lg:w-auto lg:flex-1 min-w-0 box-border p-[10px] flex items-center gap-[10px] text-right text-[16px] lg:text-[22px] text-black">
+                <span className="h-[27px] flex-1 min-w-0 flex items-center justify-end text-[16px] lg:text-[20px] text-black text-right">
                   {formatConverted(toAmount)}
                 </span>
                 <button
@@ -106,7 +106,7 @@ export default function FX() {
                     setToOpen(!toOpen);
                     setFromOpen(false);
                   }}
-                  className="shrink-0 flex items-center gap-[8px] text-[18px] text-black"
+                  className="shrink-0 flex items-center gap-[8px] text-[15px] lg:text-[18px] text-black"
                 >
                   <span className="w-[36px] text-center shrink-0">{toCcy}</span>
                   <img src={toOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[19px] mr-[10px]" />
@@ -122,7 +122,7 @@ export default function FX() {
                           setToCcy(l.currencyCode);
                           setToOpen(false);
                         }}
-                        className="text-center text-[18px] text-black shrink-0 whitespace-nowrap hover:font-medium hover:text-green3"
+                        className="text-center text-[15px] lg:text-[18px] text-black shrink-0 whitespace-nowrap hover:font-medium hover:text-green3"
                       >
                         {l.country} {l.currencyCode}
                       </button>
@@ -132,9 +132,9 @@ export default function FX() {
               </div>
             </div>
           </div>
-          <div className="flex flex-col gap-[25px] w-[459px] flex-1 min-h-0">
+          <div className="flex flex-col gap-[16px] lg:gap-[25px] w-full lg:w-[459px] flex-1 min-h-0">
             <div className="flex items-center justify-between shrink-0">
-              <span className="text-[20px] text-gray6 font-medium">
+              <span className="text-[16px] lg:text-[20px] text-gray6 font-medium">
                 {fetchedAt ? formatFetchedAt(fetchedAt) : loading ? "불러오는 중..." : "-"}
               </span>
               <button onClick={refresh}>
@@ -144,25 +144,25 @@ export default function FX() {
             {error ? (
               <p className="text-[16px] text-[#b91f1f]">{error}</p>
             ) : (
-              <div className="thin-scrollbar flex flex-col gap-[20px] w-[500px] flex-1 min-h-0 overflow-y-auto">
+              <div className="thin-scrollbar flex flex-col gap-[20px] w-full max-h-[360px] lg:max-h-none lg:w-[500px] lg:flex-1 min-h-0 overflow-y-auto">
                 {displayRates.map((r) => (
-                  <div key={r.currencyCode} className="flex items-center gap-[30px] py-[5px] shrink-0">
+                  <div key={r.currencyCode} className="flex items-center gap-[10px] lg:gap-[30px] py-[5px] shrink-0">
                     {flagMap[r.currencyCode] ? (
                       <img
                         src={flagMap[r.currencyCode]}
                         alt={r.currencyCode}
-                        className="size-[45px] rounded-full border-[0.5px] border-gray1 shrink-0"
+                        className="size-[36px] lg:size-[45px] rounded-full border-[0.5px] border-gray1 shrink-0"
                       />
                     ) : (
                       <span className="size-[40px] rounded-full bg-gray1 text-gray6 text-[12px] font-medium flex items-center justify-center shrink-0">
                         {r.currencyCode}
                       </span>
                     )}
-                    <div className="flex items-center w-[384px] shrink-0">
-                      <span className="text-[20px] font-medium text-black w-[130px] shrink-0 mr-[30px] whitespace-nowrap">{r.currencyName}</span>
-                      <span className="text-[20px] text-black w-[80px] text-right shrink-0 mr-[10px] whitespace-nowrap">{r.dealBaseRate}</span>
-                      <span className={`flex items-center gap-[5px] text-[20px] font-medium shrink-0 ml-auto ${r.dir === "up" ? "text-[#b91f1f]" : "text-[#1f4eb9]"}`}>
-                        <img src={r.dir === "up" ? exchangeUp : exchangeDown} alt={r.dir} className="size-[24px]" />
+                    <div className="flex flex-1 min-w-0 lg:flex-none items-center lg:w-[384px] lg:shrink-0">
+                      <span className="text-[16px] lg:text-[20px] font-medium text-black flex-1 min-w-0 truncate mr-[6px] lg:flex-none lg:w-[130px] lg:shrink-0 lg:mr-[30px] lg:overflow-visible whitespace-nowrap">{r.currencyName}</span>
+                      <span className="text-[16px] lg:text-[20px] text-black lg:w-[80px] text-right shrink-0 mr-[6px] lg:mr-[10px] whitespace-nowrap">{r.dealBaseRate}</span>
+                      <span className={`flex items-center gap-[5px] text-[16px] lg:text-[20px] font-medium shrink-0 ml-auto ${r.dir === "up" ? "text-[#b91f1f]" : "text-[#1f4eb9]"}`}>
+                        <img src={r.dir === "up" ? exchangeUp : exchangeDown} alt={r.dir} className="size-[16px] lg:size-[24px]" />
                         <span className="w-[45px] text-right shrink-0">{r.diff.toFixed(2)}</span>
                       </span>
                     </div>
@@ -173,13 +173,13 @@ export default function FX() {
           </div>
         </div>
 
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[930px] shrink-0 box-border py-[80px] px-[70px] flex flex-col gap-[70px]">
-          <div className="flex flex-col gap-[40px]">
-            <div className="relative text-[26px] text-black">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[689px] w-full lg:w-[930px] shrink-0 box-border py-[24px] lg:py-[80px] px-[20px] lg:px-[70px] flex flex-col gap-[20px] lg:gap-[70px]">
+          <div className="flex flex-col gap-[20px] lg:gap-[40px]">
+            <div className="relative text-[20px] lg:text-[26px] text-black">
               <span>송금내역</span>
               <Link
                 to="/remit"
-                className="absolute top-1/2 right-0 -translate-y-1/2 bg-[#00a08a] text-white rounded-[7px] h-[50px] w-[140px] box-border p-[10px] flex items-center justify-center text-[20px] font-medium"
+                className="absolute top-1/2 right-0 -translate-y-1/2 bg-[#00a08a] text-white rounded-[7px] h-[50px] w-[140px] box-border p-[10px] flex items-center justify-center text-[16px] lg:text-[20px] font-medium"
               >
                 송금하기
               </Link>
@@ -190,7 +190,7 @@ export default function FX() {
                 <button
                   key={t}
                   onClick={() => setTab(t)}
-                  className={`w-[118px] h-[48px] flex items-center justify-center rounded-[23px] text-[20px] border ${
+                  className={`w-full h-[44px] lg:w-[118px] lg:h-[48px] flex items-center justify-center rounded-[23px] text-[16px] lg:text-[20px] border ${
                     tab === t ? "bg-[#00c4a6] text-white border-[#00c4a6]" : "border-gray3 text-black"
                   }`}
                 >
@@ -200,17 +200,17 @@ export default function FX() {
             </div>
           </div>
 
-          <div className="thin-scrollbar flex flex-col gap-[25px] w-[820px] flex-1 min-h-0 overflow-y-auto">
+          <div className="thin-scrollbar flex flex-col gap-[16px] lg:gap-[25px] w-full lg:w-[820px] flex-1 min-h-0 overflow-y-auto">
             {filteredHistory.length === 0 ? (
-              <p className="text-[20px] text-gray5 py-[15px]">해당 조건의 송금내역이 없어요</p>
+              <p className="text-[16px] lg:text-[20px] text-gray5 py-[15px]">해당 조건의 송금내역이 없어요</p>
             ) : (
               filteredHistory.map((h) => (
                 <div
                   key={h.name + h.date}
-                  className="w-[790px] h-[140px] border-b border-gray2 box-border flex flex-col justify-center gap-[8px] pb-[25px] shrink-0"
+                  className="w-full lg:w-[790px] min-h-[100px] lg:h-[140px] border-b border-gray2 box-border flex flex-col justify-center gap-[8px] pb-[16px] lg:pb-[25px] shrink-0"
                 >
-                  <span className="text-[20px] text-gray5">{h.date}</span>
-                  <div className="flex items-start justify-between gap-[20px] text-[26px] text-black">
+                  <span className="text-[16px] lg:text-[20px] text-gray5">{h.date}</span>
+                  <div className="flex flex-col lg:flex-row items-start justify-between gap-[4px] lg:gap-[20px] text-[20px] lg:text-[26px] text-black">
                     <span className="shrink-0">{h.name}・{h.bank}</span>
                     <span className="shrink-0 font-semibold text-right">₩ {h.amount.toLocaleString()}</span>
                   </div>
@@ -218,7 +218,7 @@ export default function FX() {
                     {h.note ? (
                       <span className="text-[16px] text-gray6">ㄴ 반려 사유: {h.note}</span>
                     ) : <span />}
-                    <span className={`text-[22px] ${statusColor[h.status]}`}>{h.status}</span>
+                    <span className={`text-[16px] lg:text-[22px] ${statusColor[h.status]}`}>{h.status}</span>
                   </div>
                 </div>
               ))

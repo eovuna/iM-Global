@@ -1,43 +1,5 @@
 import { Link } from "react-router-dom";
-
-const menus = {
-  finance: [
-    {
-      title: "계좌",
-      to: "/account",
-      links: [
-        { label: "계좌", to: "/account" },
-        { label: "이체", to: "/transfer" },
-      ],
-    },
-    {
-      title: "외환",
-      to: "/exchange",
-      links: [
-        { label: "해외송금", to: "/remit" },
-        { label: "환율 조회", to: "/exchange" },
-      ],
-    },
-    { title: "금융상품몰", external: true, url: "https://www.imbank.co.kr/com_ebz_fpm_sub_main.jsp" },
-    { title: "고객센터", external: true, url: "https://www.imbank.co.kr/com_ebz_hlp_sub_main.jsp" },
-  ],
-  stay: [
-    {
-      title: "체류 등록",
-      to: "/stay-registration",
-      links: [
-        { label: "체류자격 등록", to: "/stay-registration" },
-        { label: "체류정보 조회", to: "/stay-registration" },
-        { label: "만료 예정 알림", to: "/stay-registration" },
-      ],
-    },
-    {
-      title: "체류 챗봇",
-      to: "/stay-chat",
-      links: [],
-    },
-  ],
-};
+import { menus } from "../../data/menus";
 
 const UNDERLINE =
   "relative after:content-[''] after:absolute after:-bottom-[4px] after:left-0 after:h-[2px] after:w-0 after:bg-black after:transition-[width] after:duration-300 hover:after:w-full";
@@ -47,7 +9,7 @@ export default function MegaMenu({ openMenu, onClose }) {
   const columns = menus[openMenu];
 
   return (
-    <div className="absolute top-full left-0 w-full border-t border-[#f1f1f1] z-20">
+    <div className="hidden lg:block absolute top-full left-0 w-full border-t border-[#f1f1f1] z-20">
       <style>{`
         @keyframes lineIn {
           from { opacity: 0; transform: translateY(-8px); }

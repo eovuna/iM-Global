@@ -20,14 +20,14 @@ function LangSelect({ value, onChange }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="relative w-[233px] h-[68px]">
+    <div className="relative w-full h-[60px] lg:w-[233px] lg:h-[68px]">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full h-full bg-white border border-[#d9d9d9] rounded-[10px] box-border flex items-center justify-between pt-[13px] pb-[15px] pl-[15px] pr-[10px] gap-[20px] text-[20px] text-black"
+        className="w-full h-full bg-white border border-[#d9d9d9] rounded-[10px] box-border flex items-center justify-between pt-[13px] pb-[15px] pl-[15px] pr-[10px] gap-[20px] text-[16px] lg:text-[20px] text-black"
       >
         <div className="flex items-center gap-[18px] shrink-0">
-          <img src={LANG_FLAGS[value]} alt="" className="w-[45.4px] h-[45.4px] rounded-full object-cover border-[0.5px] border-gray1" />
+          <img src={LANG_FLAGS[value]} alt="" className="size-[36px] lg:size-[45.4px] rounded-full object-cover border-[0.5px] border-gray1" />
           <span>{value}</span>
         </div>
         <img src={open ? dropdownUp : dropdownDown} alt="" className="size-[24px] shrink-0" />
@@ -43,7 +43,7 @@ function LangSelect({ value, onChange }) {
                 onChange({ target: { value: l.language } });
                 setOpen(false);
               }}
-              className="flex items-center gap-[18px] text-left text-[20px] text-black shrink-0 whitespace-nowrap hover:font-medium hover:text-green3"
+              className="flex items-center gap-[18px] text-left text-[16px] lg:text-[20px] text-black shrink-0 whitespace-nowrap hover:font-medium hover:text-green3"
             >
               <img src={LANG_FLAGS[l.language]} alt="" className="w-[29px] h-[29px] rounded-full object-cover border-[0.5px] border-gray1 shrink-0" />
               <span>{l.language}</span>
@@ -57,10 +57,10 @@ function LangSelect({ value, onChange }) {
 
 function VoiceRecorder({ recording, onToggle }) {
   return (
-    <div className="flex flex-col items-center gap-[100px] w-[425px] pt-[70px]">
+    <div className="flex flex-col items-center gap-[40px] w-full pt-[40px] lg:gap-[100px] lg:w-[425px] lg:pt-[70px]">
       <button
         onClick={onToggle}
-        className="relative flex items-center justify-center rounded-full transition-all duration-300 size-[327px]"
+        className="relative flex items-center justify-center rounded-full transition-all duration-300 size-[200px] lg:size-[327px]"
       >
         <span
           className={`absolute inset-0 rounded-full blur-[40px] ${
@@ -75,34 +75,36 @@ function VoiceRecorder({ recording, onToggle }) {
                 50% { transform: translate(-50%, -50%) scale(1.35); opacity: 0.5; }
               }
             `}</style>
-            {[
-              { size: 8, blur: 2, delay: 0 },
-              { size: 10, blur: 4, delay: 100 },
-              { size: 24, blur: 6, delay: 200 },
-              { size: 55, blur: 9, delay: 300 },
-              { size: 90, blur: 13, delay: 400 },
-              { size: 140, blur: 17, delay: 500 },
-              { size: 200, blur: 20, delay: 600 },
-              { size: 290, blur: 22, delay: 700 },
-            ].map(({ size, blur, delay }) => (
-              <span
-                key={size}
-                className="absolute top-1/2 left-1/2 rounded-full bg-[#00C4A6]/70"
-                style={{
-                  width: size,
-                  height: size,
-                  filter: `blur(${blur}px)`,
-                  animation: "voiceRipple 1.5s ease-in-out infinite",
-                  animationDelay: `${delay}ms`,
-                  animationFillMode: "backwards",
-                }}
-              />
-            ))}
+            <span className="absolute inset-0 scale-[0.6] lg:scale-100">
+              {[
+                { size: 8, blur: 2, delay: 0 },
+                { size: 10, blur: 4, delay: 100 },
+                { size: 24, blur: 6, delay: 200 },
+                { size: 55, blur: 9, delay: 300 },
+                { size: 90, blur: 13, delay: 400 },
+                { size: 140, blur: 17, delay: 500 },
+                { size: 200, blur: 20, delay: 600 },
+                { size: 290, blur: 22, delay: 700 },
+              ].map(({ size, blur, delay }) => (
+                <span
+                  key={size}
+                  className="absolute top-1/2 left-1/2 rounded-full bg-[#00C4A6]/70"
+                  style={{
+                    width: size,
+                    height: size,
+                    filter: `blur(${blur}px)`,
+                    animation: "voiceRipple 1.5s ease-in-out infinite",
+                    animationDelay: `${delay}ms`,
+                    animationFillMode: "backwards",
+                  }}
+                />
+              ))}
+            </span>
           </>
         )}
         <img src={mic} alt="mic" className="size-[45px] z-10" />
       </button>
-      <p className="font-normal text-[22px] text-black text-center">
+      <p className="font-normal text-[16px] lg:text-[22px] text-black text-center">
         {recording ? "듣고 있어요..." : "마이크를 클릭하고 말해주세요"}
       </p>
     </div>
@@ -116,24 +118,24 @@ function TranslationPanel({ source, setSource, target, setTarget, inputText, set
   };
 
   return (
-    <div className="flex flex-col gap-[25px] w-[533px]">
-      <div className="flex gap-[18px] items-center justify-center">
+    <div className="flex flex-col gap-[16px] lg:gap-[25px] w-full lg:w-[533px]">
+      <div className="flex flex-col lg:flex-row gap-[12px] lg:gap-[18px] items-center justify-center">
         <LangSelect value={source} onChange={(e) => setSource(e.target.value)} />
         <button onClick={swap}>
-          <img src={swapIcon} alt="swap" className="size-[35px]" />
+          <img src={swapIcon} alt="swap" className="size-[35px] rotate-90 lg:rotate-0" />
         </button>
         <LangSelect value={target} onChange={(e) => setTarget(e.target.value)} />
       </div>
-      <div className="relative w-full h-[215px] box-border rounded-[13px] bg-white border border-[#d9d9d9] flex items-center pt-[20px] pb-[20px] pl-[30px] pr-[5px]">
+      <div className="relative w-full h-[215px] box-border rounded-[13px] bg-white border border-[#d9d9d9] flex items-center pt-[20px] pb-[20px] pl-[16px] lg:pl-[30px] pr-[5px]">
         <textarea
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder="번역할 내용 입력, 말하기"
-          className="w-full h-[111px] bg-transparent outline-none resize-none font-normal text-[20px] text-black placeholder:text-gray5"
+          className="w-full h-[111px] bg-transparent outline-none resize-none font-normal text-[16px] lg:text-[20px] text-black placeholder:text-gray5"
         />
         <img src={volume} alt="volume" className="absolute bottom-[20px] right-[46px] w-[25px] h-[25px]" />
       </div>
-      <div className="relative w-full h-[215px] box-border rounded-[13px] bg-[#f1f1f1] flex items-center pt-[20px] pb-[20px] pl-[30px] pr-[5px]">
+      <div className="relative w-full h-[215px] box-border rounded-[13px] bg-[#f1f1f1] flex items-center pt-[20px] pb-[20px] pl-[16px] lg:pl-[30px] pr-[5px]">
         <img src={volume} alt="volume" className="absolute bottom-[20px] right-[46px] w-[25px] h-[25px]" />
       </div>
     </div>
@@ -197,9 +199,9 @@ export function ExchangeRateWidget() {
   const homeRates = mainCurrencies.map((code) => rates.find((r) => r.currencyCode === code)).filter(Boolean);
 
   return (
-    <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] py-[20px] px-[30px] flex flex-col gap-[17px] w-[422px] h-[300px] shrink-0">
+    <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] py-[20px] px-[16px] lg:px-[30px] flex flex-col gap-[17px] w-full lg:w-[422px] h-auto lg:h-[300px] shrink-0">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-[20px] text-[18px]">
+        <div className="flex items-center gap-[20px] text-[15px] lg:text-[18px]">
           <span className="text-[#838383]">{fetchedAt ? formatFetchedAt(fetchedAt) : loading ? "불러오는 중..." : "-"}</span>
           <span className="font-medium text-black">기본 환율</span>
         </div>
@@ -218,13 +220,13 @@ export function ExchangeRateWidget() {
                 alt={r.currencyCode}
                 className="size-[40px] rounded-full border-[0.5px] border-gray1"
               />
-              <div className="flex items-center ml-[29px]">
-                <div className="flex items-center w-[169px]">
-                  <span className="font-medium text-[18px] text-black w-[110px]">{r.currencyName}</span>
-                  <span className="text-[18px] text-black flex-1 text-right">{r.dealBaseRate}</span>
+              <div className="flex flex-1 lg:flex-none items-center ml-[12px] lg:ml-[29px]">
+                <div className="flex flex-1 lg:flex-none items-center lg:w-[169px]">
+                  <span className="font-medium text-[15px] lg:text-[18px] text-black lg:w-[110px]">{r.currencyName}</span>
+                  <span className="text-[15px] lg:text-[18px] text-black flex-1 text-right">{r.dealBaseRate}</span>
                 </div>
                 <span
-                  className={`flex items-center gap-[11px] text-[18px] font-normal ml-[25px] ${
+                  className={`flex items-center gap-[4px] ml-[8px] lg:gap-[11px] text-[15px] lg:text-[18px] font-normal lg:ml-[25px] ${
                     r.dir === "up" ? "text-[#b91f1f]" : "text-[#1f4eb9]"
                   }`}
                 >
@@ -243,12 +245,12 @@ export function ExchangeRateWidget() {
 function Footer() {
   return (
     <div className="flex flex-col gap-2 text-[16px] text-black pt-6">
-      <div className="flex gap-10">
-        <span className="w-[60px] whitespace-nowrap">본점</span>
+      <div className="flex gap-4 lg:gap-10">
+        <span className="w-[60px] shrink-0 whitespace-nowrap">본점</span>
         <span>대구광역시 수성구 달구벌대로 2310(수성동2가, 아이엠뱅크 본점)</span>
       </div>
-      <div className="flex gap-10">
-        <span className="w-[60px] whitespace-nowrap">대표전화</span>
+      <div className="flex gap-4 lg:gap-10">
+        <span className="w-[60px] shrink-0 whitespace-nowrap">대표전화</span>
         <span>1566-5050 / 1588-5050</span>
       </div>
       <div>Copyright © iM GROUND, All Rights Reserved.</div>
@@ -260,11 +262,11 @@ export { TranslateSection, Footer };
 
 export default function PreLogin() {
   return (
-    <div className="min-h-[1080px] bg-white">
+    <div className="min-h-screen lg:min-h-[1080px] bg-white">
       <Header />
-      <div className="max-w-[1920px] mx-auto pt-[30px] pb-[80px] px-[130px] flex flex-col gap-[41px]">
-        <div className="flex gap-[55px] items-start">
-          <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] p-[55px] flex items-start justify-between w-[1168px]">
+      <div className="px-[16px] pt-[20px] pb-[40px] flex flex-col gap-[20px] lg:max-w-[1920px] lg:mx-auto lg:pt-[30px] lg:pb-[80px] lg:px-[130px] lg:gap-[41px]">
+        <div className="flex flex-col gap-[20px] lg:flex-row lg:gap-[55px] lg:items-start">
+          <div className="bg-white border border-[#e2e2e2] rounded-[23px] shadow-[0px_6px_20px_rgba(0,0,0,0.08)] p-[20px] flex flex-col gap-[30px] lg:p-[55px] lg:flex-row lg:gap-0 lg:items-start justify-between w-full lg:w-[1168px]">
             <TranslateSection />
           </div>
           <ExchangeRateWidget />

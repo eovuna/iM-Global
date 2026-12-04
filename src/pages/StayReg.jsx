@@ -56,37 +56,37 @@ export default function StayReg() {
 
   return (
     <PageLayout title="체류 등록">
-      <div className="flex h-[689px] items-start gap-[70px] w-[1620px] pl-[40px]">
-        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[928px] box-border py-[40px] px-[50px] flex flex-col gap-[40px]">
-          <p className="text-[26px] text-black">체류자격 등록</p>
-          <div className="flex flex-col gap-[10px] px-[30px] w-[827px]">
+      <div className="flex flex-col lg:flex-row h-auto lg:h-[689px] lg:items-start gap-[20px] lg:gap-[70px] w-full lg:w-[1620px] lg:pl-[40px]">
+        <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[689px] w-full lg:w-[928px] box-border py-[24px] lg:py-[40px] px-[20px] lg:px-[50px] flex flex-col gap-[20px] lg:gap-[40px]">
+          <p className="text-[20px] lg:text-[26px] text-black">체류자격 등록</p>
+          <div className="flex flex-col gap-[10px] lg:px-[30px] w-full lg:w-[827px]">
             <div className="flex items-center justify-between gap-[20px] relative w-full">
               <button
                 onClick={() => setVisaOpen(!visaOpen)}
-                className="border border-gray3 rounded-[8px] h-[60px] px-[25px] flex items-center justify-between gap-[20px] w-[590px] text-[22px] text-black"
+                className="border border-gray3 rounded-[8px] h-[60px] px-[25px] flex items-center justify-between gap-[20px] w-full min-w-0 lg:w-[590px] text-[16px] lg:text-[22px] text-black"
               >
                 <span className="shrink-0">{visa}</span>
                 <img src={visaOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[24px] shrink-0" />
               </button>
               <button
                 onClick={() => setConfirmedVisa(visa)}
-                className="bg-white border-[0.8px] border-gray4 rounded-[10px] h-[60px] w-[110px] p-[10px] box-border flex flex-col items-center justify-center text-[22px] text-black"
+                className="bg-white border-[0.8px] border-gray4 rounded-[10px] h-[60px] w-[72px] shrink-0 lg:shrink lg:w-[110px] p-[10px] box-border flex flex-col items-center justify-center text-[16px] lg:text-[22px] text-black"
               >
                 확인
               </button>
 
               {visaOpen && (
-                <div className="absolute top-[65px] left-0 w-[590px] h-[448px] bg-white border-[0.8px] border-gray3 rounded-[8px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] box-border z-10 flex flex-col gap-[37px]">
-                  <div className="self-stretch border-b border-gray3 h-[60px] px-[30px] flex items-center gap-[20px] shrink-0">
+                <div className="absolute top-[65px] left-0 w-full lg:w-[590px] h-[min(448px,70vh)] lg:h-[448px] bg-white border-[0.8px] border-gray3 rounded-[8px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] box-border z-10 flex flex-col gap-[16px] lg:gap-[37px]">
+                  <div className="self-stretch border-b border-gray3 h-[60px] px-[16px] lg:px-[30px] flex items-center gap-[20px] shrink-0">
                     <img src={searchGray} alt="search" className="size-[24px]" />
                     <input
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="코드로 검색"
-                      className="w-full text-[22px] text-black placeholder:text-gray5 outline-none bg-transparent"
+                      className="w-full text-[16px] lg:text-[22px] text-black placeholder:text-gray5 outline-none bg-transparent"
                     />
                   </div>
-                  <div className="self-stretch pb-[8px] px-[32px] border-b border-gray3 flex items-center gap-[20px] text-[20px] text-gray6 shrink-0">
+                  <div className="self-stretch pb-[8px] px-[16px] lg:px-[32px] border-b border-gray3 flex flex-wrap items-center gap-x-[14px] gap-y-[6px] lg:flex-nowrap lg:gap-[20px] text-[16px] lg:text-[20px] text-gray6 shrink-0">
                     <button
                       onClick={() => setActiveLetter(null)}
                       className={!activeLetter ? "text-black font-medium" : ""}
@@ -103,12 +103,12 @@ export default function StayReg() {
                       </button>
                     ))}
                   </div>
-                  <div className="thin-scrollbar flex flex-col gap-[15px] pb-[20px] pl-[30px] pr-[30px] flex-1 min-h-0 overflow-y-auto">
+                  <div className="thin-scrollbar flex flex-col gap-[15px] pb-[20px] pl-[16px] lg:pl-[30px] pr-[16px] lg:pr-[30px] flex-1 min-h-0 overflow-y-auto">
                     {Object.entries(visibleGroups).map(([letter, items]) => (
                       <div key={letter} className="flex flex-col gap-[15px]">
                         {items.map((v) => (
                           <div key={v.code} className="flex flex-col gap-[15px]">
-                            <div className="flex items-center justify-between w-full text-[20px] text-black py-1">
+                            <div className="flex items-center justify-between w-full text-[16px] lg:text-[20px] text-black py-1">
                               <button
                                 onClick={() => {
                                   if (!v.children) {
@@ -118,7 +118,7 @@ export default function StayReg() {
                                     toggleExpand(v.code);
                                   }
                                 }}
-                                className={`flex items-center gap-[20px] ${
+                                className={`flex items-center gap-[12px] lg:gap-[20px] text-left ${
                                   v.children ? "" : "hover:font-medium hover:text-green3"
                                 }`}
                               >
@@ -144,7 +144,7 @@ export default function StayReg() {
                                       setVisa(c.code);
                                       setVisaOpen(false);
                                     }}
-                                    className="flex items-center gap-[20px] w-full text-[20px] text-black py-1 pl-[30px] hover:font-medium hover:text-green3"
+                                    className="flex items-center gap-[12px] lg:gap-[20px] text-left w-full text-[16px] lg:text-[20px] text-black py-1 pl-[16px] lg:pl-[30px] hover:font-medium hover:text-green3"
                                   >
                                     <span>{c.code}</span>
                                     <span>{c.name}</span>
@@ -163,10 +163,10 @@ export default function StayReg() {
           </div>
         </div>
 
-        <div className="flex flex-col h-[689px] justify-between">
-          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[350px] w-[609px] box-border py-[40px] px-[50px] flex flex-col gap-[25px]">
-            <p className="text-[26px] text-black">체류정보</p>
-            <div className="flex flex-col gap-[8px] px-[30px] w-[508px] text-[22px] text-black">
+        <div className="flex flex-col gap-[20px] lg:gap-0 lg:h-[689px] lg:justify-between">
+          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[350px] w-full lg:w-[609px] box-border py-[24px] lg:py-[40px] px-[20px] lg:px-[50px] flex flex-col gap-[16px] lg:gap-[25px]">
+            <p className="text-[20px] lg:text-[26px] text-black">체류정보</p>
+            <div className="flex flex-col gap-[8px] lg:px-[30px] w-full lg:w-[508px] text-[16px] lg:text-[22px] text-black">
               {[
                 ["성명", currentUser.name],
                 ["국가/지역", currentUser.country],
@@ -176,23 +176,23 @@ export default function StayReg() {
               ].map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between gap-[10px]">
                   <span className="whitespace-nowrap shrink-0">{k}</span>
-                  <span className="text-right w-[180px] shrink-0 whitespace-nowrap">{v}</span>
+                  <span className="text-right lg:w-[180px] shrink-0 whitespace-nowrap">{v}</span>
                 </div>
               ))}
             </div>
           </div>
-          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[290px] w-[609px] box-border pt-[60px] pb-[40px] px-[50px] flex flex-col justify-center">
-            <div className="flex flex-col gap-[20px] items-center w-[508px]">
+          <div className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[290px] w-full lg:w-[609px] box-border pt-[24px] lg:pt-[60px] pb-[24px] lg:pb-[40px] px-[20px] lg:px-[50px] flex flex-col justify-center">
+            <div className="flex flex-col gap-[20px] items-center w-full lg:w-[508px]">
               <div className="flex items-center justify-between w-full">
-                <p className="text-[26px] text-black">체류 만료일</p>
+                <p className="text-[20px] lg:text-[26px] text-black">체류 만료일</p>
                 <div className="flex items-center gap-[10px]">
-                  <span className="text-[20px] text-gray6">알림 설정</span>
+                  <span className="text-[16px] lg:text-[20px] text-gray6">알림 설정</span>
                   <ToggleSwitch on={notifyOn} onClick={() => setNotifyOn(!notifyOn)} className="w-[60px] h-[34px]" />
                 </div>
               </div>
               <div className="flex flex-col gap-[5px] items-center text-center">
-                <p className="text-[35px] font-semibold text-black">D - {dday}</p>
-                <p className="w-[305px] text-[20px] text-gray6 flex items-center justify-center">
+                <p className="text-[28px] lg:text-[35px] font-semibold text-black">D - {dday}</p>
+                <p className="lg:w-[305px] text-[16px] lg:text-[20px] text-gray6 flex items-center justify-center">
                   {expiryDate ? formatDate(expiryDate) : "-"} 만료
                 </p>
               </div>

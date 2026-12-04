@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ScaleContext } from "../../context/ScaleContext";
+import { useIsMobile } from "../../hooks/useIsMobile";
 
 const DESIGN_WIDTH = 1920;
 const GROWTH_DAMPING = 0.8;
@@ -7,6 +8,7 @@ const MAX_SCALE = 1.2;
 
 export default function ViewportScaler({ children }) {
   const innerRef = useRef(null);
+  const isMobile = useIsMobile();
   const [windowSize, setWindowSize] = useState(() =>
     typeof window === "undefined"
       ? { width: DESIGN_WIDTH, height: 0 }
@@ -31,7 +33,9 @@ export default function ViewportScaler({ children }) {
   const widthScale = windowSize.width / DESIGN_WIDTH;
   const heightScale = naturalHeight > 0 ? windowSize.height / naturalHeight : widthScale;
   const fitScale = Math.min(widthScale, heightScale);
-  const scale = fitScale <= 1 ? fitScale : Math.min(MAX_SCALE, 1 + (fitScale - 1) * GROWTH_DAMPING);
+  const desktopScale =
+    fitScale <= 1 ? fitScale : Math.min(MAX_SCALE, 1 + (fitScale - 1) * GROWTH_DAMPING);
+  const scale = isMobile ? 1 : desktopScale;
 
   const isScaled = scale !== 1;
 

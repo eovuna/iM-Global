@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import PageLayout from "../../components/layout/PageLayout";
 import { bankAccountFormats } from "../../data/ko_bank";
 import { initialRecentSent } from "../../data/mockData";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import BankAccountNumberInput from "../../components/BankAccountNumberInput";
 import { stripToDigits } from "../../utils/accountNumber";
 import star from "../../assets/icon/star.png";
@@ -19,6 +20,7 @@ function lookupDepositorName(accountNo) {
 export default function XferBank() {
   const location = useLocation();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const fromAccount = location.state?.fromAccount || {
     name: "iM뱅크 입출금통장",
     no: "000-00-000000-0",
@@ -55,27 +57,27 @@ export default function XferBank() {
 
   return (
     <PageLayout title="이체">
-      <div className="flex h-[689px] items-center gap-[70px] w-[1620px] pl-[40px]">
-        <div ref={cardRef} className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-[689px] w-[880px] shrink-0 box-border py-[80px] px-[70px] flex flex-col gap-[90px]">
+      <div className="flex flex-col lg:flex-row h-auto lg:h-[689px] lg:items-center gap-[20px] lg:gap-[70px] w-full lg:w-[1620px] lg:pl-[40px]">
+        <div ref={cardRef} className="bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[689px] w-full lg:w-[880px] shrink-0 box-border py-[24px] lg:py-[80px] px-[20px] lg:px-[70px] flex flex-col gap-[20px] lg:gap-[90px]">
           <div className="flex flex-col gap-[20px] w-full">
-            <p className="text-[26px] text-black">출금계좌</p>
-            <div className="border border-gray3 rounded-[8px] h-[75px] py-[25px] px-[40px] gap-[20px] flex items-center justify-between text-[22px] text-black">
+            <p className="text-[20px] lg:text-[26px] text-black">출금계좌</p>
+            <div className="border border-gray3 rounded-[8px] h-[60px] lg:h-[75px] py-[16px] px-[20px] lg:py-[25px] lg:px-[40px] gap-[20px] flex items-center justify-between text-[16px] lg:text-[22px] text-black">
               <span>{fromAccount.name}</span>
               <span className="font-normal">{fromAccount.balance}</span>
             </div>
           </div>
           <div className="flex flex-col gap-[20px] w-full">
-            <p className="text-[26px] text-black flex items-center gap-[25px]">
+            <p className="text-[20px] lg:text-[26px] text-black flex flex-wrap items-center gap-[10px] lg:gap-[25px]">
               받는 분 {recipient.name && <span>{recipient.name} ({recipient.bank})</span>}
             </p>
             <div className="flex flex-col gap-[15px] pl- w-full">
-              <div className="flex items-center w-full gap-[40px]">
-                <div className="relative w-[220px] shrink-0">
+              <div className="flex flex-col lg:flex-row lg:items-center w-full gap-[12px] lg:gap-[40px]">
+                <div className="relative w-full lg:w-[220px] shrink-0">
                   <button
                     ref={bankButtonRef}
                     type="button"
                     onClick={() => setBankOpen(!bankOpen)}
-                    className="border border-gray3 rounded-[8px] h-[75px] pl-[35px] pr-[50px] text-[22px] text-black w-full flex items-center justify-between"
+                    className="border border-gray3 rounded-[8px] h-[60px] lg:h-[75px] pl-[20px] pr-[20px] lg:pl-[35px] lg:pr-[50px] text-[16px] lg:text-[22px] text-black w-full flex items-center justify-between"
                   >
                     <span className={recipient.bank ? "" : "text-[#999b9f]"}>{recipient.bank || "은행 선택"}</span>
                     <img src={bankOpen ? dropdownUp : dropdownDown} alt="" className="pointer-events-none size-[24px]" />
@@ -83,8 +85,8 @@ export default function XferBank() {
 
                   {bankOpen && (
                     <div
-                      style={{ height: bankDropdownHeight }}
-                      className="thin-scrollbar absolute top-[calc(100%+10px)] left-0 w-full bg-white border border-gray3 rounded-[8px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] box-border overflow-y-auto overflow-x-hidden pt-[20px] pb-[20px] pl-[35px] pr-[10px] flex flex-col gap-[10px] z-10"
+                      style={{ height: isMobile ? 280 : bankDropdownHeight }}
+                      className="thin-scrollbar absolute top-[calc(100%+10px)] left-0 w-full bg-white border border-gray3 rounded-[8px] shadow-[0px_2px_16px_rgba(0,0,0,0.08)] box-border overflow-y-auto overflow-x-hidden pt-[20px] pb-[20px] pl-[16px] lg:pl-[35px] pr-[10px] flex flex-col gap-[10px] z-10"
                     >
                       {bankNames.map((b) => (
                         <button
@@ -94,7 +96,7 @@ export default function XferBank() {
                             setRecipient({ bank: b, accountNo: "", name: "" });
                             setBankOpen(false);
                           }}
-                          className="text-left text-[20px] text-black shrink-0 whitespace-nowrap -mx-[10px] px-[10px] hover:font-medium hover:text-green3"
+                          className="text-left text-[16px] lg:text-[20px] text-black shrink-0 whitespace-nowrap -mx-[10px] px-[10px] hover:font-medium hover:text-green3"
                         >
                           {b}
                         </button>
@@ -106,31 +108,31 @@ export default function XferBank() {
                   bank={recipient.bank}
                   value={recipient.accountNo}
                   onChange={handleAccountNo}
-                  className="border border-gray3 rounded-[8px] h-[75px] flex-1 py-[25px] px-[40px] text-[22px] text-black placeholder:text-[#999b9f] disabled:bg-gray1 disabled:text-gray5"
+                  className="border border-gray3 rounded-[8px] h-[60px] lg:h-[75px] w-full lg:w-auto lg:flex-1 py-[16px] px-[20px] lg:py-[25px] lg:px-[40px] text-[16px] lg:text-[22px] text-black placeholder:text-[#999b9f] disabled:bg-gray1 disabled:text-gray5"
                 />
               </div>
-              <p className="text-[18px] text-[#999b9f] pl-[5px]">계좌번호 입력 시 예금주명이 표시돼요</p>
+              <p className="text-[15px] lg:text-[18px] text-[#999b9f] pl-[5px]">계좌번호 입력 시 예금주명이 표시돼요</p>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col h-[689px] shrink-0 items-end justify-between gap-[20px]">
+        <div className="flex flex-col h-auto lg:h-[689px] shrink-0 lg:items-end lg:justify-between gap-[20px]">
           <div
-            className={`bg-white border-[0.8px] border-gray4 rounded-[23px] h-[550px] w-[670px] box-border pl-[70px] py-[80px] flex flex-col gap-[40px] ${
-              recentSentScrollable ? "pr-[5px]" : "pr-[70px]"
+            className={`bg-white border-[0.8px] border-gray4 rounded-[23px] h-auto lg:h-[550px] w-full lg:w-[670px] box-border pl-[20px] lg:pl-[70px] py-[24px] lg:py-[80px] flex flex-col gap-[20px] lg:gap-[40px] ${
+              recentSentScrollable ? "pr-[5px]" : "pr-[20px] lg:pr-[70px]"
             }`}
           >
-            <p className="text-[26px] text-black shrink-0">최근 보낸 계좌</p>
-            <div className="thin-scrollbar flex flex-col gap-[30px] w-full flex-1 min-h-0 overflow-y-auto">
+            <p className="text-[20px] lg:text-[26px] text-black shrink-0">최근 보낸 계좌</p>
+            <div className="thin-scrollbar flex flex-col gap-[16px] lg:gap-[30px] w-full flex-1 min-h-0 overflow-y-auto">
               {sortedRecent.map((it) => {
                 const idx = recentSent.indexOf(it);
                 return (
                   <div key={idx} className="flex items-center justify-between gap-[20px] py-[5px] shrink-0">
                     <button onClick={() => pickRecent(it)} className="text-left">
-                      <p className="text-[24px] text-black">{it.name}</p>
-                      <p className="text-[20px] text-[#747474]">{it.bank} {it.no}</p>
+                      <p className="text-[17px] lg:text-[24px] text-black">{it.name}</p>
+                      <p className="text-[16px] lg:text-[20px] text-[#747474]">{it.bank} {it.no}</p>
                     </button>
-                    <button onClick={() => toggleFavorite(idx)} className="pr-[50px]">
+                    <button onClick={() => toggleFavorite(idx)} className="pr-[10px] lg:pr-[50px]">
                       <img src={it.favorite ? starY : star} alt="favorite" className="size-[32px]" />
                     </button>
                   </div>
@@ -142,7 +144,7 @@ export default function XferBank() {
           <button
             disabled={!canProceed}
             onClick={() => navigate("/transfer/amount", { state: { fromAccount, recipient } })}
-            className={`rounded-[23px] h-[70px] w-[180px] text-[26px] ${
+            className={`rounded-[23px] w-full h-[56px] lg:h-[70px] lg:w-[180px] text-[20px] lg:text-[26px] ${
               canProceed ? "bg-black text-white" : "bg-[#d9d9d9] text-white"
             }`}
           >
