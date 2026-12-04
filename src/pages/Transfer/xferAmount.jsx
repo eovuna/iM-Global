@@ -101,7 +101,7 @@ export default function XferAmount() {
                 ["출금계좌", fromAccount.name],
                 ["수수료", `${fee.toLocaleString()} 원`],
               ].map(([k, v]) => (
-                <div key={k} className="border-b border-gray2 min-h-[40px] lg:min-h-[50px] lg:h-[50px] flex items-center justify-between gap-[16px] lg:gap-0">
+                <div key={k} className="border-b last:border-b-0 lg:last:border-b border-gray2 min-h-[40px] lg:min-h-[50px] lg:h-[50px] flex items-center justify-between gap-[16px] lg:gap-0">
                   <span className="shrink-0">{k}</span>
                   <span className="text-right">{v}</span>
                 </div>

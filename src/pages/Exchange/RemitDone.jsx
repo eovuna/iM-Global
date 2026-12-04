@@ -60,7 +60,7 @@ export default function RemitDone() {
               ].map(([k, v]) => (
                 <div
                   key={k}
-                  className="self-stretch min-h-[40px] lg:min-h-[50px] lg:h-[50px] border-b border-gray2 box-border flex items-center justify-between gap-[16px] lg:gap-[20px] text-black"
+                  className="self-stretch min-h-[40px] lg:min-h-[50px] lg:h-[50px] border-b last:border-b-0 lg:last:border-b border-gray2 box-border flex items-center justify-between gap-[16px] lg:gap-[20px] text-black"
                 >
                   <div className="shrink-0">{k}</div>
                   <div className={`text-right ${k === "처리 상태" ? "text-[#00a08a]" : ""}`}>{v}</div>

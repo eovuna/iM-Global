@@ -126,17 +126,19 @@ function TranslationPanel({ source, setSource, target, setTarget, inputText, set
         </button>
         <LangSelect value={target} onChange={(e) => setTarget(e.target.value)} />
       </div>
-      <div className="relative w-full h-[112px] lg:h-[215px] box-border rounded-[10px] lg:rounded-[13px] bg-white border border-[#d9d9d9] flex items-center pt-[16px] lg:pt-[20px] pb-[16px] lg:pb-[20px] pl-[20px] lg:pl-[30px] pr-[4px] lg:pr-[5px]">
-        <textarea
-          value={inputText}
-          onChange={(e) => setInputText(e.target.value)}
-          placeholder="번역할 내용 입력, 말하기"
-          className="w-full h-full lg:h-[111px] bg-transparent outline-none resize-none font-normal text-[13px] lg:text-[20px] text-black placeholder:text-gray5"
-        />
-        <img src={volume} alt="volume" className="absolute bottom-[12px] lg:bottom-[20px] right-[14px] lg:right-[46px] w-[13px] lg:w-[25px] h-[13px] lg:h-[25px]" />
-      </div>
-      <div className="relative w-full h-[112px] lg:h-[215px] box-border rounded-[10px] lg:rounded-[13px] bg-[#f1f1f1] flex items-center pt-[16px] lg:pt-[20px] pb-[16px] lg:pb-[20px] pl-[20px] lg:pl-[30px] pr-[4px] lg:pr-[5px]">
-        <img src={volume} alt="volume" className="absolute bottom-[12px] lg:bottom-[20px] right-[14px] lg:right-[46px] w-[13px] lg:w-[25px] h-[13px] lg:h-[25px]" />
+      <div className="flex lg:flex-col gap-[10px] lg:gap-[25px] w-full">
+        <div className="relative flex-1 min-w-0 lg:flex-none lg:w-full h-[112px] lg:h-[215px] box-border rounded-[10px] lg:rounded-[13px] bg-white border border-[#d9d9d9] flex items-center pt-[16px] lg:pt-[20px] pb-[16px] lg:pb-[20px] pl-[12px] lg:pl-[30px] pr-[4px] lg:pr-[5px]">
+          <textarea
+            value={inputText}
+            onChange={(e) => setInputText(e.target.value)}
+            placeholder="번역할 내용 입력, 말하기"
+            className="w-full h-full lg:h-[111px] bg-transparent outline-none resize-none font-normal text-[13px] lg:text-[20px] text-black placeholder:text-gray5"
+          />
+          <img src={volume} alt="volume" className="absolute bottom-[12px] lg:bottom-[20px] right-[12px] lg:right-[46px] w-[13px] lg:w-[25px] h-[13px] lg:h-[25px]" />
+        </div>
+        <div className="relative flex-1 min-w-0 lg:flex-none lg:w-full h-[112px] lg:h-[215px] box-border rounded-[10px] lg:rounded-[13px] bg-[#f1f1f1] flex items-center pt-[16px] lg:pt-[20px] pb-[16px] lg:pb-[20px] pl-[12px] lg:pl-[30px] pr-[4px] lg:pr-[5px]">
+          <img src={volume} alt="volume" className="absolute bottom-[12px] lg:bottom-[20px] right-[12px] lg:right-[46px] w-[13px] lg:w-[25px] h-[13px] lg:h-[25px]" />
+        </div>
       </div>
     </div>
   );

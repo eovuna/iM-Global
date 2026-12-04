@@ -36,7 +36,7 @@ export default function RemitCheck() {
             ].map(([k, v]) => (
               <div
                 key={k}
-                className="border-b border-gray3 box-border flex items-center justify-between gap-[16px] lg:gap-[20px] py-[13px] lg:py-[16px] px-[3px] lg:px-[50px] text-[14px] lg:text-[24px] text-black"
+                className="border-b last:border-b-0 lg:last:border-b border-gray3 box-border flex items-center justify-between gap-[16px] lg:gap-[20px] py-[13px] lg:py-[16px] px-[3px] lg:px-[50px] text-[14px] lg:text-[24px] text-black"
               >
                 <span>{k}</span>
                 <span className={k === "받는 금액" ? "font-medium" : ""}>{v}</span>

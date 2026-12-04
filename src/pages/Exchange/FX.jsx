@@ -179,13 +179,13 @@ export default function FX() {
               <span>송금내역</span>
               <Link
                 to="/remit"
-                className="absolute top-1/2 right-0 -translate-y-1/2 bg-[#00a08a] text-white rounded-[6px] lg:rounded-[7px] h-[40px] lg:h-[50px] w-[112px] lg:w-[140px] box-border p-[8px] lg:p-[10px] flex items-center justify-center text-[13px] lg:text-[20px] font-medium"
+                className="absolute top-1/2 right-0 -translate-y-1/2 bg-[#00a08a] text-white rounded-[6px] lg:rounded-[7px] h-[32px] lg:h-[50px] w-[90px] lg:w-[140px] box-border p-[8px] lg:p-[10px] flex items-center justify-center text-[13px] lg:text-[20px] font-medium"
               >
                 송금하기
               </Link>
             </div>
 
-            <div className="flex items-center gap-[8px] lg:gap-[10px]">
+            <div className="flex items-center gap-[12px] lg:gap-[10px]">
               {remitHistoryTabs.map((t) => (
                 <button
                   key={t}

@@ -51,7 +51,7 @@ export default function XferDone() {
               ].map(([k, v]) => (
                 <div
                   key={k}
-                  className="self-stretch min-h-[40px] lg:min-h-[50px] lg:h-[50px] border-b border-[#e2e2e2] box-border flex items-center justify-between gap-[16px] lg:gap-[20px]"
+                  className="self-stretch min-h-[40px] lg:min-h-[50px] lg:h-[50px] border-b last:border-b-0 lg:last:border-b border-[#e2e2e2] box-border flex items-center justify-between gap-[16px] lg:gap-[20px]"
                 >
                   <div className="shrink-0">{k}</div>
                   <div className="text-right">{v}</div>
