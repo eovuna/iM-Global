@@ -24,7 +24,7 @@ function LangSelect({ value, onChange }) {
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full h-full bg-white border border-[#d9d9d9] rounded-[8px] lg:rounded-[10px] box-border flex items-center justify-between pl-[6px] pr-[4px] gap-[3px] lg:pt-[13px] lg:pb-[15px] lg:pl-[15px] lg:pr-[10px] lg:gap-[20px] text-[12px] lg:text-[20px] text-black whitespace-nowrap lg:whitespace-normal"
+        className="w-full h-full bg-white border border-[#d9d9d9] rounded-[8px] lg:rounded-[10px] box-border flex items-center justify-between px-[10px] gap-[3px] lg:pt-[13px] lg:pb-[15px] lg:pl-[15px] lg:pr-[10px] lg:gap-[20px] text-[12px] lg:text-[20px] text-black whitespace-nowrap lg:whitespace-normal"
       >
         <div className="flex items-center gap-[4px] lg:gap-[18px] shrink-0">
           <img src={LANG_FLAGS[value]} alt="" className="size-[12px] lg:size-[45.4px] rounded-full object-cover border-[0.5px] border-gray1" />
@@ -119,14 +119,14 @@ function TranslationPanel({ source, setSource, target, setTarget, inputText, set
 
   return (
     <div className="flex flex-col gap-[13px] lg:gap-[25px] w-full lg:w-[533px]">
-      <div className="flex gap-[18px] items-center justify-center w-full">
+      <div className="flex gap-[13px] lg:gap-[18px] items-center justify-center w-full">
         <LangSelect value={source} onChange={(e) => setSource(e.target.value)} />
         <button onClick={swap} className="shrink-0 lg:shrink p-[10px] -m-[10px] lg:p-0 lg:m-0">
           <img src={swapIcon} alt="swap" className="size-[14px] lg:size-[35px]" />
         </button>
         <LangSelect value={target} onChange={(e) => setTarget(e.target.value)} />
       </div>
-      <div className="flex lg:flex-col gap-[10px] lg:gap-[25px] w-full">
+      <div className="grid grid-cols-2 lg:flex lg:flex-col gap-[40px] lg:gap-[25px] w-full">
         <div className="relative flex-1 min-w-0 lg:flex-none lg:w-full h-[112px] lg:h-[215px] box-border rounded-[10px] lg:rounded-[13px] bg-white border border-[#d9d9d9] flex items-center pt-[16px] lg:pt-[20px] pb-[16px] lg:pb-[20px] pl-[12px] lg:pl-[30px] pr-[4px] lg:pr-[5px]">
           <textarea
             value={inputText}
